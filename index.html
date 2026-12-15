@@ -837,7 +837,7 @@ textarea{min-height:84px;resize:vertical}
  * 設定：GASのウェブアプリURLを貼り付ける
  * （空欄のままだとサンプルデータで動くデモ表示になります）
  * ===================================================== */
-const GAS_URL = '';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwVf6ngbdK5E0gtx2tqGKIvL-5VKZsNnqITjvrRV0Jrk7Fi6LwV_rj7ygEY0C7884fynw/exec';
 const FALLBACK_TEL = '03-6303-1944'; // 読み込みに失敗したとき案内する電話番号（空欄なら出さない）
 
 // 受け取りを止める時間帯（ランチとディナーの間）。['開始', '終了'] … 開始の時刻から、終了の前までの受取時間は選べません
@@ -870,7 +870,7 @@ const DEMO = {
     hoursText: '11:30〜15:00／17:30〜22:00', holidayText: '',
     notice: '', notes: 'ご注文確定後の変更・キャンセルはお電話でご連絡ください。\n受取時間を過ぎてもお越しにならない場合は、お電話することがあります。\n食物アレルギーのある方は、ご注文前にお電話でご確認ください。',
     cancelText: '受取日の前日までにお電話でご連絡ください。当日のキャンセルは、仕込みの都合によりお受けできない場合があります。',
-    storePayText: '受け取りの際に、店頭でお支払いください。', lineUrl: 'https://lin.ee/7aNPw1m', uberUrl: '',
+    storePayText: '受け取りの際に、店頭でお支払いください。', lineUrl: 'https://lin.ee/NXykARh', uberUrl: '',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('土鍋ご飯いくしか 中目黒'),
     mapQuery: '東京都目黒区中目黒1-4-6', instagramUrl: 'https://www.instagram.com/581ikushika_com/', companyUrl: 'https://ikushika.com/company', contactUrl: 'https://ikushika.com/contact',
     closedWeekdays: [], closedDates: [], openDates: [], pickupStart: '11:30', pickupEnd: '22:00', interval: 30, leadMinutes: 60,
