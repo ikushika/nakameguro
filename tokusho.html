@@ -78,7 +78,7 @@ dd small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
 <script>
 /* メールアドレス・受付時間などを、スプレッドシートの「設定」シートから読み込んで表示します（電話番号は上に直接記載）
    （GAS_URL は index.html と同じウェブアプリURL） */
-const GAS_URL = ''; // 中目黒のスプレッドシートのウェブアプリURL（index.html と同じもの）
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwVf6ngbdK5E0gtx2tqGKIvL-5VKZsNnqITjvrRV0Jrk7Fi6LwV_rj7ygEY0C7884fynw/exec'; // 中目黒のスプレッドシートのウェブアプリURL（index.html と同じもの）
 (async () => {
   if (!GAS_URL) return;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
