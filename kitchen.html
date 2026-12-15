@@ -1416,7 +1416,7 @@ table.st.mini-t{min-width:480px}
     <div class="fl"><span>つなぎ方</span><div class="seg2" id="prnProto"><button type="button" data-v="https">HTTPS（iPad）</button><button type="button" data-v="http">HTTP（Android・パソコン）</button></div></div>
     <div class="fl"><span>この端末の使い方<small>押すと、下の設定がまとめて変わります。印刷の記録に出る端末の名前にもなります</small></span><div class="seg2 prn-role" id="prnRole"><button type="button" data-v="reg"><b>レジ</b><small>伝票＋レシート</small></button><button type="button" data-v="kitchen"><b>キッチン</b><small>伝票だけ</small></button></div></div>
     <div class="set-row"><div><b>注文の伝票を自動で印刷する</b><small>2台ともオンにしても、同じ伝票は1枚だけ出ます</small></div><button class="sw" id="prnAuto" type="button" aria-label="注文の伝票を自動で印刷する"></button></div>
-    <div class="set-row"><div><b>店頭注文も印刷する</b><small>ダッシュボードで入れた注文。伝票番号を手で書かずにすみます</small></div><button class="sw" id="prnWalk" type="button" aria-label="店頭注文も印刷する"></button></div>
+    <div class="set-row"><div><b>電話・店頭の予約も印刷する</b><small>ダッシュボードで入れた予約。伝票番号を手で書かずにすみます</small></div><button class="sw" id="prnWalk" type="button" aria-label="店頭注文も印刷する"></button></div>
     <div class="fl"><span>伝票のオプション<small>ご飯大盛りなど</small></span><div class="seg2" id="prnOpt"><button type="button" data-v="rev">白黒反転</button><button type="button" data-v="big">太字・大きく</button><button type="button" data-v="plain">ふつう</button></div></div>
     <div class="fl"><span>1注文の枚数</span><div class="seg2" id="prnCopies"><button type="button" data-v="1">1枚</button><button type="button" data-v="2">2枚（お客様用の控えも）</button></div></div>
     <div class="fl"><span>レジのレシート<small>レジの「お会計」のあと</small></span><div class="seg2" id="prnRcpt"><button type="button" data-v="auto">毎回自動で出す</button><button type="button" data-v="ask">ボタンを押したときだけ</button></div></div>
@@ -3836,7 +3836,7 @@ function openEdit(o) {
   if (card) {
     $('#wkLock').hidden = false; $('#wkCoupon').disabled = true;
     $('#wkLock').textContent = o.payState === PS.PENDING ? 'カードの決済がまだ終わっていない注文です。お弁当とクーポンは変えられません（受け取りの日時・お名前などは変えられます）。' :
-      'オンライン決済の注文なので、お弁当とクーポンは変えられません（金額が変わると返金や追加の決済が要るため）。足すときは「店頭注文を入力」で、減らすときはキャンセルして返金してから入れ直してください。';
+      'オンライン決済の注文なので、お弁当とクーポンは変えられません（金額が変わると返金や追加の決済が要るため）。足すときは「電話・店頭の予約を入力」で別の予約として入れ、減らすときは店長に連絡してください（返金が要るため）。';
   }
   const hist = String(o.history || '').split('\n').filter(Boolean);
   $('#wkHist').hidden = !hist.length;
