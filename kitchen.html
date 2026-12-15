@@ -1673,7 +1673,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 'use strict';
 
 /* ===== 設定 ===== */
-const GAS_URL = ''; // 中目黒のスプレッドシートのウェブアプリURL（index.html と同じもの）
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwVf6ngbdK5E0gtx2tqGKIvL-5VKZsNnqITjvrRV0Jrk7Fi6LwV_rj7ygEY0C7884fynw/exec'; // 中目黒のスプレッドシートのウェブアプリURL（index.html と同じもの）
 const Q = new URLSearchParams(location.search);
 const DEMO = Q.get('demo') === '1' || !GAS_URL;
 const POLL_MS = Math.max(5, Number(Q.get('poll')) || 20) * 1000;
@@ -4780,7 +4780,7 @@ const Demo = (function () {
       cash: regCashOf(ds), denoms: DEN, staff: staff.length ? staff : ['加藤'], history: rows.slice(0, 14) }));
   }
   function promoData() {
-    if (!dp) dp = { ok: true, today: jstNow().date, pageUrl: 'https://ikushika.github.io/nakameguro/', lineUrl: 'https://lin.ee/7aNPw1m',
+    if (!dp) dp = { ok: true, today: jstNow().date, pageUrl: 'https://ikushika.github.io/nakameguro/', lineUrl: 'https://lin.ee/NXykARh',
       coupons: [{ code: 'RAIN100', label: '雨の日クーポン', type: 'amount', value: 100, minTotal: 0, onePerPerson: true, firstOnly: false, start: '', end: '', maxUses: 0, active: false, uses: 0, state: 'off', memo: '雨の日に配信' },
         { code: 'LINE100', label: 'LINE友だち限定 100円引き', type: 'amount', value: 100, minTotal: 0, onePerPerson: true, firstOnly: false, start: '', end: '', maxUses: 0, active: true, uses: 4, state: 'on', memo: '' },
         { code: 'OPEN200', label: 'オープン記念 200円引き', type: 'amount', value: 200, minTotal: 1500, onePerPerson: false, firstOnly: false, start: '', end: '', maxUses: 0, active: true, uses: 9, state: 'on', memo: 'チラシ' }], banners: [] };
@@ -4825,7 +4825,7 @@ const Demo = (function () {
     menu: () => wait(Object.assign({}, menuData(), {
       coupons: promoData().coupons.filter(c => c.active && (!c.start || c.start <= jstNow().date) && (!c.end || c.end >= jstNow().date)).map(c => ({ code: c.code, label: c.label, type: c.type, value: c.value, minTotal: c.minTotal, onePerPerson: c.onePerPerson, firstOnly: c.firstOnly, maxUses: c.maxUses, end: c.end })),
       receipt: { storeName: '土鍋ご飯いくしか 中目黒', postal: '153-0061', address: '東京都目黒区中目黒1-4-6 1F', tel: '03-6303-1944', invoiceNo: '', taxRate: 8, note: '本日は土鍋ご飯いくしか中目黒をご利用いただきありがとうございます。',
-        qrUrl: 'https://lin.ee/7aNPw1m', qrNote: 'LINE友だち追加で、お得なクーポンが届きます' } })),
+        qrUrl: 'https://lin.ee/NXykARh', qrNote: 'LINE友だち追加で、お得なクーポンが届きます' } })),
     promo: () => wait(promoData()),
     get(p) {
       if (!orders) init();
