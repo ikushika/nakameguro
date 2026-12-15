@@ -160,7 +160,7 @@ dd{flex:1;white-space:pre-wrap}
 <script>
 /* 店舗・電話番号・メールアドレスを、スプレッドシートの「設定」シートから読み込んで表示します
    （読み込めないときは、ページに書いてある内容をそのまま表示） */
-const GAS_URL = ''; // 中目黒のスプレッドシートのウェブアプリURL（index.html と同じもの）
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwVf6ngbdK5E0gtx2tqGKIvL-5VKZsNnqITjvrRV0Jrk7Fi6LwV_rj7ygEY0C7884fynw/exec'; // 中目黒のスプレッドシートのウェブアプリURL（index.html と同じもの）
 (async () => {
   if (!GAS_URL) return;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
