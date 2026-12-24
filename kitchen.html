@@ -300,12 +300,13 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .ctrl-items li.st-today .ci b,.ctrl-items li.st-stop .ci b{color:var(--sub)}
 
 /* ---------- 店頭注文 ---------- */
-.list-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.list-hd .tabs{margin-bottom:0;flex:1;min-width:0}
+.list-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.list-hd .tabs{margin-bottom:0;flex:1 1 auto;min-width:0} /* 入りきらないときは、ボタンが次の行に（タブを隠さない） */
+.walk-btns{display:flex;gap:10px;margin-left:auto}
 .walk-btn{flex:none;height:46px;padding:0 18px 0 14px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(232,101,15,.28);white-space:nowrap}
 .walk-btn svg.i{width:20px;height:20px;stroke-width:2.6}
 .walk-btn:active{transform:scale(.98)}
-@media (max-width:640px){.list-hd{flex-wrap:wrap}.walk-btn{order:-1;width:100%;justify-content:center;height:52px;font-size:16px}}
+@media (max-width:640px){.walk-btns{order:-1;width:100%}.walk-btn{flex:1 1 0;justify-content:center;height:52px;font-size:15px;padding:0 10px}}
 .c-walk{font-size:12px;font-weight:800;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;align-self:center}
 .c-no{font-size:30px;font-weight:800;line-height:1}
 .c-no2{font-size:14px;font-weight:800;color:var(--accent)}
@@ -320,6 +321,21 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .wk-menu .wk-msg{grid-column:1/-1;font-size:13.5px;color:var(--sub);padding:14px 0;text-align:center}
 .wm{position:relative;min-height:78px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:9px 10px 8px;text-align:left;display:flex;flex-direction:column;gap:3px;-webkit-tap-highlight-color:transparent}
 .wm:active{transform:scale(.97);background:var(--bg)}
+/* フリーキー（金額を手で入れる） */
+.wm.free{border-style:dashed;border-color:#B9AE9E;background:#FBF8F3}
+.wm.free b{display:flex;align-items:center;gap:6px}
+.wm.free b .i{width:16px;height:16px;flex:none}
+.wm.free span{color:var(--sub);font-weight:700;font-size:13px}
+.wl.free .wl-top b{display:flex;align-items:center;gap:6px}
+.wl.free .wl-top b .i{width:15px;height:15px;flex:none;color:var(--sub)}
+.wo.fk{border-style:dashed}
+.c-items li.free .n small{font-size:12px;color:var(--sub);font-weight:700;margin-left:4px}
+.fk-amt{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0 10px}
+.fk-amt span{font-size:15px;font-weight:700;color:var(--sub)}
+.fk-amt input{width:220px;font-size:40px;font-weight:800;text-align:right;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;font-variant-numeric:tabular-nums}
+.fk-amt input:focus{outline:none;border-color:var(--ink)}
+.fk-name{display:flex;flex-direction:column;gap:6px;margin:12px 0 4px;font-size:13px;font-weight:700;color:var(--sub)}
+.fk-name input{font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font-weight:500}
 .wm b{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .wm span{font-size:14px;font-weight:800;margin-top:auto}
 .wm em{position:absolute;right:8px;bottom:8px;font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;background:var(--bg);color:var(--sub)}
@@ -348,6 +364,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .wl-step button:active{background:var(--line)}
 .wl-step b{min-width:36px;text-align:center;font-size:21px;font-weight:800}
 .wk-warn{margin-top:8px;background:var(--yellow);border:1px solid #EAD891;color:#6B4E00;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;line-height:1.6}
+.mi-short{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-top:1px}
 .wk-when{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .wk-daypick{margin-top:10px;padding:12px;border:1.5px solid var(--ink);border-radius:12px;background:#fff}
 .wk-days{display:flex;flex-wrap:wrap;gap:6px}
@@ -390,6 +407,28 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .wk-acts .btn.two b{font-size:17px;font-weight:800}
 .wk-acts .btn.two small{font-size:12px;font-weight:700;opacity:.8}
 .wk-acts #wkCancel{flex:0 0 auto;min-width:78px}
+/* デリバリー（Uber Eats・ロケットナウ）：支払い済み・未払いの下に。押すと注文番号の入力欄が出る */
+:root{--dlv-uber:var(--green);--dlv-rocket:var(--orange)} /* Uber Eats＝緑・ロケットナウ＝オレンジ */
+.walk-btn.dlv-btn{background:var(--green);box-shadow:0 4px 12px rgba(31,138,76,.28)}
+#wkDlvNo{display:block;width:100%;height:64px;border:2px solid var(--ink);border-radius:12px;padding:0 16px;font-size:32px;font-weight:800;letter-spacing:.08em;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;background:#fff;color:var(--ink);outline:0}
+#wkDlvNo:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-weak)}
+#wkDlvNo::placeholder{color:#C9C2B8;letter-spacing:.04em}
+.wk-dlvapp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wk-dlvapp button{height:64px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:19px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
+.wk-dlvapp button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--dlv)}
+.wk-dlvapp button[data-dlv="uber"]{--dlv:var(--dlv-uber)}
+.wk-dlvapp button[data-dlv="rocketnow"]{--dlv:var(--dlv-rocket)}
+.wk-dlvapp button.on{background:var(--dlv);border-color:var(--dlv);color:#fff}
+.wk-dlvapp button.on::before{background:#fff}
+.wk-acts #wkDlvSave.primary{flex:3;background:var(--dlvc,var(--ink));color:#fff}
+.wk-acts #wkDlvSave b{font-size:18px}
+.c-walk.dlv{background:var(--dlv-uber);color:#fff}
+.c-walk.dlv.rocketnow{background:var(--dlv-rocket)}
+.pay.dlv{background:#EEF7F1;color:#17703D}
+.wd-no.dlv{flex-direction:column;align-items:center;gap:0}
+.wd-no.dlv small{font-size:15px;font-weight:800;color:var(--ink)}
+.slip-prev .sz3{font-size:40px;line-height:1.15;letter-spacing:.04em}
+.slip-prev .sz4{font-size:54px;line-height:1.1;letter-spacing:.04em}
 .wk-acts #wkUnpaid{flex:1.2}
 .wk-acts #wkSave.primary{flex:1.8;background:var(--green);color:#fff} /* 支払い済み＝カードの「お会計済み」と同じ緑 */
 .wk-acts #wkSave.primary:active{background:#17703D}
@@ -1141,7 +1180,8 @@ table.st.mini-t{min-width:480px}
       <div class="kpis" id="kpis"></div>
       <div class="list-hd">
         <div class="tabs" id="tabs" role="tablist"></div>
-        <button class="walk-btn" id="walkBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>電話・店頭の予約を入力</button>
+        <div class="walk-btns"><button class="walk-btn" id="walkBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>電話・店頭の予約を入力</button>
+        <button class="walk-btn dlv-btn" id="dlvBtn" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M6 14l3-7h5l4 7M12 7V4"/></svg>デリバリー情報を入力</button></div>
       </div>
       <div id="list"></div>
     </section>
@@ -1236,9 +1276,15 @@ table.st.mini-t{min-width:480px}
           <h2><svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11.5A8 8 0 0 0 4 10.5C4 17.5 12 22 12 22z"/><circle cx="12" cy="10.5" r="2.5"/></svg>注文の経路<small>注文数</small></h2>
           <ul class="rank" id="sSrc"></ul>
         </div>
+        <div class="panel" id="sDlvP" hidden>
+          <h2><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M6 14l3-7h5l4 7M12 7V4"/></svg>デリバリー<small>売上には入れていません</small></h2>
+          <ul class="rank" id="sDlv"></ul>
+          <div class="tbl-wrap" id="sDlvSum"></div>
+          <p class="rank-note" id="sDlvNote"></p>
+        </div>
       </div>
     </div>
-    <p class="sales-note" id="salesNote">売上＝お会計金額（クーポン割引後・税込）。税抜は軽減税率8%で計算しています。キャンセル・オンライン決済待ちは含みません。スプレッドシートの「日別売上」シートと同じ考え方で、1分ごとに自動で更新します。中目黒は店頭払いの分がPOSの売上と重なるので、PLにはオンライン決済の分だけを足してください。</p>
+    <p class="sales-note" id="salesNote">売上＝お会計金額（クーポン割引後・税込）。税抜は軽減税率8%で計算しています。キャンセル・オンライン決済待ちは含みません。デリバリー（Uber Eats・ロケットナウ）は売上に入れず、右の「デリバリー」に別に出します。スプレッドシートの「日別売上」シートと同じ考え方で、1分ごとに自動で更新します。中目黒は店頭払いの分がPOSの売上と重なるので、PLにはオンライン決済の分だけを足してください。</p>
   </main>
 
   <main class="pos" id="posView" hidden>
@@ -1344,7 +1390,7 @@ table.st.mini-t{min-width:480px}
     <div class="mv-head"><h2>商品</h2><button class="btn primary" id="mAdd" type="button">＋ 商品を追加</button></div>
     <ul class="mgrid" id="mList"></ul>
     <div class="mv-head"><h2>オプションの原価</h2></div>
-    <p class="mv-note">オプションを付けたときに増える原価（1食あたり・税込）を、オプションごとに入れます。例：ご飯大盛り＝増えるご飯の分。</p>
+    <p class="mv-note">オプションを付けたときに増える原価（1食あたり・税抜）を、オプションごとに入れます。例：ご飯大盛り＝増えるご飯の分。</p>
     <div class="panel"><ul class="oc-list" id="ocList"></ul></div>
   </main>
 
@@ -1476,6 +1522,7 @@ table.st.mini-t{min-width:480px}
       </div>
     </div>
     <label class="fl"><span>商品名</span><input type="text" id="meName" maxlength="40" autocomplete="off"></label>
+    <label class="fl"><span>通し名<small>キッチンの伝票に出す短い名前（例：焼き魚）。空なら商品名のまま。注文ページ・レシートは商品名</small></span><input type="text" id="meShort" maxlength="20" autocomplete="off" placeholder="例）焼き魚"></label>
     <div class="f2">
       <label class="fl"><span>販売価格<small>税込</small></span><input type="number" id="mePrice" inputmode="numeric" min="0" max="99999"></label>
       <label class="fl"><span>1日の上限数<small>0 なら制限なし</small></span><input type="number" id="meLimit" inputmode="numeric" min="0" max="999"></label>
@@ -1486,9 +1533,9 @@ table.st.mini-t{min-width:480px}
     <div class="fl"><span>色<small>注文カードなどで、商品名の左に丸で出ます。お弁当は、選ばなければ自動の色</small></span><div class="swatches" id="meColor"></div></div>
     <div class="fsw"><div><b>注文ページに出す</b><small>オフにすると、お客様のページに出なくなります（あとで戻せます）</small></div><button class="sw" id="meVisible" type="button" aria-label="注文ページに出す"></button></div>
     <div class="cost-box">
-      <h4>原価（1食あたり・税込）</h4>
-      <p class="hint">新商品のレシピに書いてある1食の原価を入れてください。容器・ふたなども含めた金額にしておくと、粗利が正確になります。大盛りなどオプションの分は、メニュー画面の「オプションの原価」で入れます。</p>
-      <span class="yen-in big"><input type="number" id="meCost" inputmode="decimal" min="0" step="0.1" placeholder="未登録" aria-label="原価（1食あたり・税込）"><span>円</span></span>
+      <h4>原価（1食あたり・税抜）</h4>
+      <p class="hint">新商品のレシピに書いてある1食の原価（税抜）を入れてください。容器・ふたなども含めた金額にしておくと、粗利が正確になります。大盛りなどオプションの分は、メニュー画面の「オプションの原価」で入れます。</p>
+      <span class="yen-in big"><input type="number" id="meCost" inputmode="decimal" min="0" step="0.1" placeholder="未登録" aria-label="原価（1食あたり・税抜）"><span>円</span></span>
       <div class="cost-sum" id="meCostSum"></div>
     </div>
     <div class="modal-acts"><button class="btn ghost" id="meCancel" type="button">やめる</button><button class="btn primary" id="meSave" type="button">保存する</button></div>
@@ -1596,7 +1643,7 @@ table.st.mini-t{min-width:480px}
         <div class="pos-cps" id="wkCps"></div>
         <div class="pc-cpwarn" id="wkCpWarn" hidden></div>
       </div>
-      <h4 class="wk-h">受け取り</h4>
+      <h4 class="wk-h" id="wkWhenH">受け取り</h4>
       <div class="wk-when">
         <div class="seg2" id="wkWhen"><button type="button" data-w="now" class="on">今すぐ（この場で待つ）</button><button type="button" data-w="later">今日あとで</button><button type="button" data-w="day">別の日（予約）</button></div>
         <select id="wkTime" aria-label="受け取り時間" hidden></select>
@@ -1626,8 +1673,17 @@ table.st.mini-t{min-width:480px}
         </div>
         <label class="fl"><span>備考<small>任意</small></span><input type="text" id="wkNote" maxlength="300" autocomplete="off"></label>
       </details>
+      <div class="wk-dlvbox" id="wkDlvBox" hidden>
+        <h4 class="wk-h"><label for="wkDlvNo" id="wkDlvLab">注文番号</label><small>アプリのタブレットに出ている注文の番号。伝票に大きく印刷します</small></h4>
+        <input type="text" id="wkDlvNo" maxlength="20" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="例）A1B2C">
+
+        <div id="wkDlvAppsWrap">
+          <h4 class="wk-h">アプリ<small>どちらの注文か選んでください</small></h4>
+          <div class="wk-dlvapp" id="wkDlvApps" role="group" aria-label="アプリ"><button type="button" data-dlv="uber" aria-pressed="false">Uber Eats</button><button type="button" data-dlv="rocketnow" aria-pressed="false">ロケットナウ</button></div>
+        </div>
+      </div>
       <details class="wk-hist" id="wkHist" hidden><summary>これまでの変更</summary><ul id="wkHistList"></ul></details>
-      <div class="modal-acts wk-acts"><button class="btn ghost" id="wkCancel" type="button">やめる</button><button class="btn line two" id="wkUnpaid" type="button" disabled>未払い</button><button class="btn primary two" id="wkSave" type="button" disabled>支払い済み</button><button class="btn primary two" id="wkEditSave" type="button" hidden>変更を保存</button></div>
+      <div class="modal-acts wk-acts"><button class="btn ghost" id="wkCancel" type="button">やめる</button><button class="btn line two" id="wkUnpaid" type="button" disabled>未払い</button><button class="btn primary two" id="wkSave" type="button" disabled>支払い済み</button><button class="btn primary two" id="wkDlvSave" type="button" hidden disabled>伝票を印刷</button><button class="btn primary two" id="wkEditSave" type="button" hidden>変更を保存</button></div>
     </div>
     <div class="wd" id="wkDone" hidden>
       <div class="wd-ok"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span id="wdOk">登録しました</span></div>
@@ -1718,7 +1774,13 @@ if (POS_MODE) {
   ['#prnDrawer', '#prnReport'].forEach(x => { const e = document.querySelector(x); if (e && e.closest('.set-row')) e.closest('.set-row').hidden = true; });
 }
 const ST = { NEW: '新規', DONE: '受渡済', CANCEL: 'キャンセル' };
-const PS = { UNPAID: '未払い(店頭)', PENDING: '決済待ち', PAID: '決済済', FAILED: '未決済(期限切れ)', STORE_PAID: '支払済(店頭)' };
+const PS = { UNPAID: '未払い(店頭)', PENDING: '決済待ち', PAID: '決済済', FAILED: '未決済(期限切れ)', STORE_PAID: '支払済(店頭)', DELIVERY: '支払済(デリバリー)' };
+// デリバリー（Uber Eats・ロケットナウのタブレットに入った注文を、店頭注文の入力から入れたもの）。お会計はアプリで済み。売上・レジ締めには入れず、別に数える
+const DLV = { uber: 'Uber Eats', rocketnow: 'ロケットナウ' };
+const isDlv = o => !!o && (o.payMethod === 'デリバリー' || Object.prototype.hasOwnProperty.call(DLV, o.source || ''));
+const dlvName = o => DLV[o && o.source] || 'デリバリー';
+const isWalkSrc = o => !!o && (o.source === 'store' || isDlv(o)); // ダッシュボードで入れた注文（入れた人が分かっている）
+const dlvLabel = o => dlvName(o) + ' ' + (o.dlvNo || '');
 // 店頭払いでお会計が済んでいるか（支払い済みで登録した・お会計済みにした・受け渡し済み）
 const storePaid = o => o.payMethod === '店頭払い' && (o.payState === PS.STORE_PAID || o.status === ST.DONE);
 // 堀切のダッシュボードと同じドメインなので、合言葉・設定の保存場所を店舗ごとに分ける
@@ -1935,6 +1997,7 @@ function apply(d) {
   });
   S.ordersDate = d.date;
   if (d.colors) S.colors = d.colors;
+  if (d.shortNames) S.short = d.shortNames;
   S.recent = d.recent || [];
   S.days = d.days || {};
   if (d.controls && !S.ctlBusy) S.controls = d.controls;
@@ -1986,7 +2049,7 @@ function prnSave() { if (!DEMO) store.set(K_PRN, PR.cfg); }
 function prnLog(o, what, res, bad) {
   const id = (o && o.id) || '', same = PR.log.findIndex(x => x.id === id && x.what === what && x.res === res);
   if (same >= 0) PR.log.splice(same, 1); // 同じ内容（やり直しの失敗など）は1行にまとめて、いちばん上へ
-  PR.log.unshift({ t: Date.now(), id: (o && o.id) || '', no: o && o.source === 'store' ? String(o.no || shortNo(o.id || '')) : '', what: what, res: res, bad: !!bad });
+  PR.log.unshift({ t: Date.now(), id: (o && o.id) || '', no: o && isDlv(o) ? dlvLabel(o) : o && o.source === 'store' ? String(o.no || shortNo(o.id || '')) : '', what: what, res: res, bad: !!bad });
   PR.log = PR.log.slice(0, 30);
   if (!DEMO) store.set(K_PRNLOG, PR.log);
   if (!$('#prnSet').hidden) renderPrnLog();
@@ -2020,6 +2083,14 @@ function prnMark(id, key, by) {
 const prnUrl = () => (PR.cfg.https ? 'https://' : 'http://') + prnHost() + '/cgi-bin/epos/service.cgi?devid=local_printer&timeout=10000';
 
 /** 伝票の中身（行ごとの文字と飾り）。XML（プリンター）と見本（画面）の両方に使う */
+// 通し名：キッチンの伝票に出す短い名前（メニューの「通し名」。空なら商品名のまま）。お客様に渡すレシート・領収書は商品名
+const shortFrom = items => { const o = { byId: {}, byName: {} }; (items || []).forEach(m => { if (m.short && m.short !== m.name) { o.byId[m.id] = m.short; o.byName[m.name] = m.short; } }); return o; };
+const slipName = l => { if (l && l.id === 'FREE') return (l.name || 'フリーキー') + ' ¥' + (Number(l.unit) || 0).toLocaleString('ja-JP'); const sn = S.short || {}; return (sn.byId && l.id && sn.byId[l.id]) || (sn.byName && sn.byName[l.name]) || l.name; };
+// 文の中の商品名も通し名に（変更の内容・明細の文字）。長い名前から置きかえる
+function slipText(t) {
+  const bn = (S.short && S.short.byName) || {};
+  return Object.keys(bn).sort((a, b) => b.length - a.length).reduce((v, n) => v.split(n).join(bn[n]), String(t));
+}
 function slipModel(o, test, why) {
   const today = S.today || jstNow().date, tm = addDays(today, 1);
   const L = [], add = (t, f) => L.push(Object.assign({ t: String(t) }, f || {}));
@@ -2043,22 +2114,27 @@ function slipModel(o, test, why) {
     add(' 注文変更（' + rev + '回目） ', { c: true, dh: true, em: true, rev: true });
     add('前の伝票は捨てて、こちらで作ってください', { c: true });
     const last = o.lastChange || String(o.history || '').split('\n').filter(Boolean).pop() || '', m = last.match(/^(\d\d\/\d\d \d\d:\d\d) (.*)$/);
-    if (last) { add('変更 ' + (m ? m[1] : ''), { em: true }); (m ? m[2] : last).split('、').forEach(x => add('・' + x)); }
+    if (last) { add('変更 ' + (m ? m[1] : ''), { em: true }); (m ? m[2] : last).split('、').forEach(x => add('・' + slipText(x))); }
   }
   if (kind !== 'n' || rev > 0 || why === 'paid') L.push({ hr: 1 });
-  if (o.source === 'store') add(' 店頭 ' + (o.no || shortNo(o.id)) + '番 ', { c: true, dw: true, dh: true, em: true, rev: true });
+  if (isDlv(o)) { // デリバリー：アプリの名前と注文番号を大きく（配達員さんへの受け渡しで照らし合わせる）
+    add(' ' + dlvName(o) + ' ', { c: true, dw: true, dh: true, em: true, rev: true });
+    add('注文番号', { c: true });
+    const no = String(o.dlvNo || '').trim() || '（番号なし）';
+    add(no, cw(no) <= 12 ? { c: true, em: true, sz: 4 } : cw(no) <= 16 ? { c: true, em: true, sz: 3 } : { c: true, em: true, dw: true, dh: true });
+  } else if (o.source === 'store') add(' 店頭 ' + (o.no || shortNo(o.id)) + '番 ', { c: true, dw: true, dh: true, em: true, rev: true });
   else add('No.' + o.id, { c: true, dw: true, dh: true, em: true });
   L.push({ gap: 1 });
   add(day + (o.time || ''), { dw: true, dh: true, em: true });
   add('受け取り ' + (o.date ? md(o.date) : '') + ' ' + (o.time || ''));
   const c = o.cust && o.cust.n ? (o.cust.tier === 'new' ? '新規' : o.cust.tier === 'regular' ? '★常連 ' + o.cust.n + '回目' : 'リピーター ' + o.cust.n + '回目') : '';
-  if (o.name || o.source !== 'store') add((o.name || 'お名前なし') + ' 様', { dh: true, em: true });
+  if (o.name || !isWalkSrc(o)) add((o.name || 'お名前なし') + ' 様', { dh: true, em: true });
   if (c || o.phone) add([c, o.phone ? '電話 ' + o.phone : ''].filter(Boolean).join('　'));
   L.push({ hr: 1 });
-  const lines = o.lines && o.lines.length ? o.lines : String(o.itemsText || '').split('\n').filter(Boolean).map(x => ({ name: x, options: [], qty: '' }));
+  const lines = o.lines && o.lines.length ? o.lines : String(o.itemsText || '').split('\n').filter(Boolean).map(x => ({ name: slipText(x), options: [], qty: '' }));
   const os = ['rev', 'big', 'plain'].indexOf(PR.cfg.optStyle) >= 0 ? PR.cfg.optStyle : 'rev';
   lines.forEach(l => {
-    add((l.qty !== '' && l.qty != null ? '×' + l.qty + '  ' : '') + l.name, { dh: true, em: true });
+    add((l.qty !== '' && l.qty != null ? '×' + l.qty + '  ' : '') + slipName(l), { dh: true, em: true });
     const ops = l.options || [];
     if (!ops.length) return;
     // オプション（大盛りなど）：白黒反転（1つずつ・大きく）／太字・大きく／ふつう（小さく1行）
@@ -2069,11 +2145,12 @@ function slipModel(o, test, why) {
   if (kind === 'x') { add('合計 ' + yen(o.total || 0) + '（キャンセル）'); L.push({ hr: 1 }); add('受付 ' + (o.created ? md(jstDateOf(o.created)) + ' ' + hmOf(o.created) : '—') + (o.source ? '・' + srcLabel(o.source) : '')); return L; }
   add('合計 ' + yen(o.total || 0) + (o.qty ? '（' + o.qty + '点）' : '') + (o.discount ? '　クーポン −' + yen(o.discount) : ''), { em: true });
   const paidOnline = o.payState === PS.PAID, paidStore = o.payMethod === '店頭払い' && (o.payState === PS.STORE_PAID || o.status === ST.DONE);
-  add(o.payState === PS.PENDING ? 'カード決済待ち（まだ済んでいません）' : paidOnline ? 'オンライン決済ずみ' : paidStore ? (POS_MODE ? 'POSでお会計済み' : 'お会計済み' + (o.storePay ? '（' + o.storePay + '）' : '')) : (POS_MODE ? 'POSでお会計　' : '店頭でお会計　') + yen(o.total || 0), { em: true, rev: !paidOnline && !paidStore && o.payState !== PS.PENDING });
+  if (isDlv(o)) add('お会計済み（' + dlvName(o) + '）', { em: true });
+  else add(o.payState === PS.PENDING ? 'カード決済待ち（まだ済んでいません）' : paidOnline ? 'オンライン決済ずみ' : paidStore ? (POS_MODE ? 'POSでお会計済み' : 'お会計済み' + (o.storePay ? '（' + o.storePay + '）' : '')) : (POS_MODE ? 'POSでお会計　' : '店頭でお会計　') + yen(o.total || 0), { em: true, rev: !paidOnline && !paidStore && o.payState !== PS.PENDING });
   add('お箸：' + (o.chopsticks || '—'), { em: o.chopsticks === '不要' });
   if (o.note) add('備考：' + o.note, { em: true });
   L.push({ hr: 1 });
-  add('受付 ' + (o.created ? md(jstDateOf(o.created)) + ' ' + hmOf(o.created) : '—') + (o.source ? '・' + srcLabel(o.source) : ''));
+  add('受付 ' + (o.created ? md(jstDateOf(o.created)) + ' ' + hmOf(o.created) : '—') + (o.source ? '・' + srcLabel(o.source) : '') + (isDlv(o) ? '・No.' + o.id : ''));
   return L;
 }
 // 紙の上の文字の幅（半角1・全角2。80mmの紙は1行48）
@@ -2087,7 +2164,8 @@ const DRAWER_XML = '<pulse drawer="drawer_1" time="pulse_100"/>';
 const RCPT_LOGO = {"w": 576, "h": 260, "b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/AAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAAAf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAAAAf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/4AAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///4AAAAAAAf//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////4AAAAAAAf///AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/////4AAAAAAAf////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////4AAAAAAAf////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////4AAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////wAAAAAAAf//////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////wAAAAAAAP//////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////////AAAAAAAAH///////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////+AAAAAAAAAB///////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////wAAAAAAAAAAAAP//////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////gAAAAAAAAAAAAAAD/////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/////gAAAAAAAAAAAAAAAAH/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAAAAAAAAAAAP////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////8AAAAAAAAAAAAAAAAAAAA////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////AAAAAAAAAAAAAAAAAAAAAD////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///4AAAAAAAAAAAAAAAAAAAAAAP///4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAAAAAAAAAAAAAAB///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///4AAAAAAAAAAAAAAAAAAAAAAAAP///AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///AAAAAAAAAAAAAAAAAAAAAAAAAB///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//8AAAAAAAAAAAAAAAAAAAAAAAAAAf//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//gAAAAAAAAAAAAAAAAAAAAAAAAAAD//+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//+AAAAAAAAAAAAAAAAAAAAAAAAAAAA///AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAP//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+Af/////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//Af///////////////////////////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//Af//////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///gf///////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///gf///////////////////////////////////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///Af///////////////////////////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///Af///////////////////////////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//+AP///////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//8AH///////////////////////////////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/gAAAAAAAAD/////////////////////////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAA//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAB//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//gAAAAAAAAAAAAAAAAAAAAAAAAAAAD//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAP/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//AAAAAAAAAAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//wAAAAAAAAAAAAAAAAAAAAAAAAAP//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//+AAAAAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///wAAAAAAAAAAAAAAAAAAAAAAAH//+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////AAAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////AAAAAAAAAAAAAAAAAAAAAP///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+AAAAP////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////////////////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////////////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/////////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/////////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAADjDAAAAwAMAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAADj/gAADYAeP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAHzDAAADoAfP+AAAAAAAADAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAGbDAAQBgA58AAAAAAAAADgAA4AAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAMbfAAf8gA98AAAAQAAAADgAAcAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAfzbAAP8ABsMAAAAYAAAAHAAAYAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABjgAfzbAAHAAD/v8AAAYAAAAMAAAYAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//wADHbgAMAAA/v8AAAYHgAAYAAAYAABH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAD//wAYAABzKMAAAYMwAAwAAAYAAB/bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAf+BgAwAAA/LcAAAYYYABgAAAYAAA2JwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAADF/gAwAAAjbYAAAYwMABgAAAYAAAGI4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAbd/gAgAAA/ZYAAAZgMAAwAAAYAAAMYcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAf9lgAgAAA/Z4AAAJg8AAYAAAYAAAMYcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAPl9gAwAABkZwAAAPAMAAMAAAYAgAYZ8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgQAPN9gA8OAAnZwAAAPAAAAGAAAYBgAYwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/x4AH9lgAf/AB/z4AAAHAAAADAAAYHAA0wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//4AfOHgAD+AD5ncAAAAAAAADgAAf8AB3wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYMDgAAAABh8OAAAAAAAABgAAP4ABjgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAAAAAACQAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAABwAAHAAAADAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADwAAPgAAAHgAA8AAAAAP/wAAAAA4AAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADwAAfgAAAHgAA8AAAAA//8AAAAB4AAPAAAADwAAAA4AADgAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADwAB/AAAAHgAA8AAAAD///AAAAB4AAPgAAADwAAAB4AAHwAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADwAD+AAAAHgAA8AAAAH///gAAAB4AAPAAAADwAAAB4AAPwAAAAAP4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADwAH8AAAAHgAA8AAAAP8A/wAAAB4AAPAAAADwAAAB4AA/gAAAAAP4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADwAfwAAAAHgAA8AAAAfgAPwAAAB4AAPAAAADwAAAB4AB/AAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADwA/gAAAAHgAA8AAAAfAAD4AAAB4AAPAAAADwAAAB4AD+AAAAAAf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADwB/AAAAAHgAA8AAAA+AAD4AAAB4AAPAAAADwAAAB4AP4AAAAAAe+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADwH8AAAAAHgAA8AAAA+AAB4AAAB4AAPAAAADwAAAB4AfwAAAAAA++AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADwP4AAAAAHgAA8AAAA+AAB4AAAB4AAPAAAADwAAAB4A/gAAAAAA8eAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADwfwAAAAAHgAA8AAAA+AAAwAAAB4AAPAAAADwAAAB4B+AAAAAAB8fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADw/AAAAAAHgAA8AAAAeAAAAAAAB4AAPAAAADwAAAB4H8AAAAAAB8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAADz+AAAAAAHgAA8AAAAfgAAAAAAB4AAPAAAADwAAAB4P4AAAAAAB4PgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAD38AAAAAAHgAA8AAAAf8AAAAAAB4AAPAAAADwAAAB4fgAAAAAAD4PgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAD/wAAAAAAHgAA8AAAAP/gAAAAAB4AAPAAAADwAAAB5/AAAAAAADwHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAD/gAAAAAAHgAA8AAAAH/+AAAAAB8AAPAAAADwAAAB7+AAAAAAAHwHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAD/gAAAAAAPgAA8AAAAB//wAAAAB////AAAADwAAAB/4AAAAAAAHwDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAD/wAAAAAAPgAA8AAAAAP/8AAAAB////AAAADwAAAB/wAAAAAAAPgD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAD38AAAAAAPgAA8AAAAAB//AAAAB////AAAADwAAAB/wAAAAAAAPgD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADz+AAAAAAPgAA8AAAAAAH/gAAAB////AAAADwAAAB/4AAAAAAAPAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADw/AAAAAAPgAA8AAAAAAA/wAAAB4AAPAAAADwAAAB7+AAAAAAAfAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwfgAAAAAPgAA8AAAAAAAH4AAAB4AAPAAAADwAAAB5/AAAAAAAeAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwPwAAAAAPgAA8AAAAAAAD4AAAB4AAPAAAADwAAAB4fgAAAAAA+AA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwH4AAAAAPgAB8AAAAAAAB8AAAB4AAPAAAADwAAAB4PwAAAAAA///+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwD+AAAAAHgAB8AAAAwAAB8AAAB4AAPAAAADwAAAB4H4AAAAAA///+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwB/AAAAAHgAB8AAAB4AAB8AAAB4AAPAAAADwAAAB4D+AAAAAB////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwA/gAAAAHgAB4AAAB8AAB8AAAB4AAPAAAADwAAAB4B/AAAAAB////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwAPwAAAAHgAB4AAAB8AAB4AAAB4AAPAAAADwAAAB4A/gAAAAD4AAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwAH4AAAAHwAD4AAAA+AAD4AAAB4AAPAAAADwAAAB4APwAAAADwAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwAD8AAAAD4AHwAAAA/AAH4AAAB4AAPAAAADwAAAB4AH4AAAAHwAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwAB/AAAAD+AfwAAAAfwAfwAAAB4AAPAAAADwAAAB4AD8AAAAHwAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwAA/gAAAB///gAAAAP/H/gAAAB4AAPAAAADwAAAB4AB/AAAAHgAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAADwAAPgAAAA///AAAAAH///AAAAB4AAPAAAADwAAAB4AA/gAAAPgAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAADwAAHgAAAAf/+AAAAAD//+AAAAB4AAPAAAADwAAAB4AAfwAAAPAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAABgAADgAAAAH/4AAAAAA//4AAAAB4AAPAAAADwAAAB4AAHwAAAfAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAA4AAPAAAADgAAAB4AADwAAAfAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAwAABwAAAOAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkAAAAEEAQAAAADowLZ8AAAH4klEQVR42u1cP2/kRBT/zaxJjBTduqAIUkQMVyAkJCKqICFiJNCJjm9w+QBIXHEFDZeJ4APQ0G93PaK4hpMDBZEo2Irae5x0WwDnnFbgzdl+FN5N1ut59oy9yQURN3frPz+/ee/N++8IwmoOiUsDIiGEXAXQIwAkVgA0AAAETbeJRmYXxPTjrhTNXpR0Xlpe/JN2BkpLeB2AktIKr4JCzqWlOlPUIyJKulMUOQCwhrAzRe65VnYD8lZrRtSVEf90vu2jbkAn7vx/o6ALULbA6aMuQF8v/nDaA41Kssr8tkDkV613K6BnAACfBTYGWtTpAAAe19pk9kgWbyjUaI+/u4aiYwDAQfFjEwAwbOOOinecXc4cACJvwaPTBXoA9FIAFLTgUQRge/lEn72dX5qYUVE6w6+NXVoG4P2KHyBlzeypu0wQIIDtyJaiMbClcU1j66UNNLbsRl0MwAghB9arZ0NeypIPQnarZ3f5iItj9omnixtIstyWrMtf1702ZLnNAUWzbbp07LDc5oBC7OtOb/ARFys0/QXgwEpqOXocpaHV0lJs6C/4sJNawgUhm4itgGI9rwGHjbj1rAvZrVCEguZbhA3RVG61tJC1CgFZ7TWxzrHixCMLigguH5sqqy3ChqAOo5GSUWyfN6mRFUUBbMXJxA98tKD6NnokmhMvo6XV5TCBlULWRDt+avFEbJ+bSE5bGtPlzrmIa0NR5FrHr/YUOVY8qsn2pLMiioS7qsQvftEVrU5A4dWi6EQojMTscDsADRdXNhVLhzIHqmfQoRBCOEZAqjHHR2YCRO0qHFIfBMGoOFkPlK9QIYOgxX6rOKgUoEZurxskftlLebNvqwYr0jhJVbZF3zOK6oombyar2bSekdTo6hk21cZsy1XRKFsZ2sgESKBVANBuIaGZYYvaKFI7ipQRRUHcjORfqkL6SXPTJbg4ijRp1uhmU1smc8iEIm9lW6TRsKXCCMilS7NHiTQCchoNUmxK0cDeikBL5Lhp8ztm6bqoK+4CgNB0JPU2u94bZiuS2sgx9GsI6s12pA2gpH2cFerzWn2xv6a4T/qHpGUeyjoaHVCvqXclTaUWtkgitUB7DZtt01iPGoLRfZuqX43lP1AXGR/pa2yjd3iSSNJq9lpuWWK9BJstLIC8tHEk4b+a97u5nVO7eIqcGq8dOy+CIlnjtSPXssGyEoqEXbBeV2FnW4TcJWZpKraJsVtJjey2SJDw5iiwoihdjanF6PWc7d/SaiqjibAzI2RXzmSBXHaPRNKyMB5aBKI1zCbJqTbXVWLbGTHsukqsZk84fbRrHrD9uJSLMKVlPy5hQx52tGLPrjnJ99f0UguFZZt+6urFLHqWLtvR7/+MjZ05oJ4+dZmwzUnJlz904hnydoFLFELt+AufXEjexD/TZmqBLUXazCaCsB7SyZzqSAwEerYzEeiVx+EAACfg5gnq/JoCTha6D34B7LUbZKoeB/aDTFOd6rUYZMKa8ckGIBEaZmqNQcSOYabWOFat0fpe2oYiUZXbVstBb2Ess4Ycn5YW+EGn0fOrN+d/DfQ/BCKF7O4QmGCYdaMoBLJd4Dc8cFQnoADpT8dAehZMZLVjtbVmZB8I38C38/qWQgJkyh7olAIcfYr4PMXZAmRoD/TnIEDg0q1ZqSdVcGqqZk79TPXNMPtuZmierzdkhFz5k9JHt+hXIgGiaXJAT4ieED3YZh7gKMo/BF7rYbhD774F4HmI8SYAHN+1F//j9ccYQAz/ADDZn8n+k4/tmb018gHgcwFgPHdyO5x61gCNB0AAfOMXE94F1OmPoTVQejiYF+4cBDXeugnIu60Qgj6TAA1CbADIMTm1BSJgHxj6YjILBNYKDb+vLKdYdw+Sl++T6uc4Isr3iFKiJ7/TL9bh8THGDyPc8fJXf56FOArTt/GDpcsWBIzdAP2Ibn//j5oxwfPwSmD/wQA9fUpE9Pf85wHVHde+/xroGuga6BroGujKAZEPUIBpUWIddKMoBxIF/AXcAZCJoIhMB22WFi+W+YbFiTuzAr4/i9l9o3EPtVDmmyx/xJyGACg2ATpczG3y5TmxBADyxABoMdZRVAkOhoEpj07PC2m0Xi3+h0rXgdEBJd5iO2JH6RaemlAUn0skrxbnsjVtnUQHNAjrpvFSV9vslvVC4xc+aI4hlwLU5Zwh3td2fjQU5Rulyz29tnrNQBOv/PGhduFiubkka4UGTCsLX9MPRWmAonCxyra8OU8LKUq3FiivlOjUo6Vu20xole/YZMNA137x5asQZaFpxF2ehN4mSotTR0R9IkrRLyrJfSLqE+WzB9bT7cakxl/c3T01aW38vZJEvsi1Y56ubAbaiMsj3QDEuVXyBjPux80DceUNGZU1zy0APNFMkUjrWrZrydzVNIv/XqlV64a614wMKCoGonxuiO6euV/zz2lIlf41acXY6oDm8ve0gwt+aExRWf7LpScvApAc0EODkbQEACEH4EQV61y8RplQJFIAnkp9AHHFqMqksLS+we7/EgAGYwByshgIlNSMTD6qUIA78gNAZO8d6l4jKooqudaKU/BBHUvda6IKm8q3Sf/MJ8rCUgZVC+aHzcP4IgBk8axQawVxm7r+UVj1wFR/FBbxpDCX20T5NqV7RF8RJXumf0xhoW9yozA/A0D4kAA+ApxgRQ2Wpb9A1D7OFhcUsP8LBudAMLip9bsAAAAASUVORK5CYII="};
 function slipXml(model, copies, pre) {
   const x = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const tx = (t, l) => '<text align="' + (l.c ? 'center' : l.right ? 'right' : 'left') + '" dw="' + !!l.dw + '" dh="' + !!l.dh + '" em="' + !!l.em + '" reverse="' + !!l.rev + '">' + x(t) + '&#10;</text>';
+  const tx0 = (t, l) => '<text align="' + (l.c ? 'center' : l.right ? 'right' : 'left') + '" dw="' + !!l.dw + '" dh="' + !!l.dh + '" em="' + !!l.em + '" reverse="' + !!l.rev + '">' + x(t) + '&#10;</text>';
+  const tx = (t, l) => l.sz > 1 ? '<text width="' + Math.min(8, l.sz) + '" height="' + Math.min(8, l.sz) + '"/>' + tx0(t, Object.assign({}, l, { dw: false, dh: false })) + '<text width="1" height="1"/>' : tx0(t, l);
   const one = model.map(l => {
     if (l.gap) return '<feed line="1"/>';
     if (l.qr) return '<text align="center"/><symbol type="qrcode_model_2" level="level_m" width="6" size="0">' + x(l.qr) + '</symbol><feed line="1"/>';
@@ -2116,7 +2194,7 @@ function slipHtml(model) {
     if (l.logo) return '<div class="logo"><img src="' + RCPT_LOGO.png + '" alt="いくしかのロゴ"></div>';
     if (l.qr) return '<div class="qr">' + qrSvg(l.qr) + '</div>';
     if (l.hr) return '<div class="hr"></div>';
-    const cls = ['l', l.c ? 'c' : '', l.em ? 'em' : '', l.dw && l.dh ? 'big' : l.dh ? 'tall' : ''].join(' ');
+    const cls = ['l', l.c ? 'c' : '', l.em ? 'em' : '', l.sz > 1 ? 'sz' + Math.min(4, l.sz) : l.dw && l.dh ? 'big' : l.dh ? 'tall' : ''].join(' ');
     if (l.r != null) return '<div class="' + cls + ' lr"><span>' + esc(l.l) + '</span><span>' + esc(l.r) + '</span></div>';
     if (l.segs) return '<div class="' + cls + '">' + l.segs.map(g => g.rev ? '<span class="rev">' + esc(g.t) + '</span>' : esc(g.t)).join('') + '</div>';
     return '<div class="' + cls + '">' + (l.rev ? '<span class="rev">' + esc(l.t) + '</span>' : esc(l.t)) + '</div>';
@@ -2325,7 +2403,7 @@ function detectNew() {
     if (seen[o.id]) return;
     const inactive = o.status === ST.CANCEL || o.payState === PS.FAILED;
     // 店頭のお客さま（ダッシュボードで入れた注文）は、入れた人が分かっているので鳴らさない
-    if (first || inactive || o.source === 'store') { seen[o.id] = o.created || now; changed = true; return; }
+    if (first || inactive || isWalkSrc(o)) { seen[o.id] = o.created || now; changed = true; return; }
     if (o.payState === PS.PENDING) return; // オンライン決済が終わるまで待つ
     if (!S.unacked.some(u => u.id === o.id)) add.push(o);
   });
@@ -2445,11 +2523,11 @@ function renderHeader() {
 }
 function renderKpis() {
   const v = S.orders.filter(isValid);
-  const qty = v.reduce((s, o) => s + o.qty, 0), sales = v.reduce((s, o) => s + o.total, 0);
+  const qty = v.reduce((s, o) => s + o.qty, 0), sales = v.filter(o => !isDlv(o)).reduce((s, o) => s + o.total, 0), dlv = v.filter(isDlv).reduce((s, o) => s + o.total, 0);
   const open = v.filter(o => o.status !== ST.DONE).length;
   const future = Object.keys(S.days).filter(d => d > S.today).reduce((s, d) => s + S.days[d], 0);
   const k = (label, val, unit, hl) => '<div class="kpi' + (hl ? ' hl' : '') + '"><small>' + label + '</small><b class="num">' + val + '<em>' + unit + '</em></b></div>';
-  $('#kpis').innerHTML = k('注文', v.length, '件') + k('お弁当', qty, '個') + k(POS_MODE ? 'お弁当の売上' : '売上', yen(sales), '') + k('未受渡', open, '件', open > 0) + k('明日以降の予約', future, '件');
+  $('#kpis').innerHTML = k('注文', v.length, '件') + k('お弁当', qty, '個') + k(POS_MODE ? 'お弁当の売上' : '売上', yen(sales), dlv ? ' ＋デリバリー' + yen(dlv) : '') + k('未受渡', open, '件', open > 0) + k('明日以降の予約', future, '件');
 }
 function renderTabs() {
   $('#tabs').innerHTML = FILTERS.map(([id, label, fn]) =>
@@ -2460,6 +2538,7 @@ function timeState(o, now) {
   const m = toMin(o.time);
   if (m < 0) return '';
   // 店頭で「今すぐ」の注文（受取時間＝入力した時刻）は、遅れではなく「お店でお待ち」
+  if (m < now.min && isDlv(o) && o.created && m <= toMin(hmOf(o.created)) + 1) return '';
   if (m < now.min) return o.source === 'store' && o.created && m <= toMin(hmOf(o.created)) + 1 ? 'wait' : 'late';
   if (m - now.min <= SOON_MIN) return 'soon';
   return '';
@@ -2500,16 +2579,18 @@ function card(o, now) {
   const lineChk = canMake && !!(o.lines && o.lines.length), doneL = o.madeLines || [];
   const got = i => made || doneL.indexOf(i) >= 0;
   const items = lines.map((l, i) => {
+    if (isFree(l)) return '<li class="free"><span class="q num">' + (l.qty === '' ? '' : '×' + esc(l.qty)) + '</span><span class="n">' + esc(l.name || FREE_NAME) + '<small class="num">' + yen(Number(l.unit) || 0) + '</small></span></li>'; // フリーキー：作るものがないのでチェックなし
     const hasOp = l.options && l.options.length, g = lineChk && got(i);
     return '<li class="' + (hasOp ? 'has-op' : '') + (g ? ' got' : '') + '"><span class="q num">' + (l.qty === '' ? '' : '×' + esc(l.qty)) + '</span><span class="n">' + dotHtml(colorOf(l)) + esc(l.name) + '</span>' +
       (lineChk ? '<label class="lchk" title="作った"><input type="checkbox" data-mline="' + i + '" data-id="' + esc(o.id) + '" aria-label="' + esc(l.name) + (hasOp ? '（' + esc(l.options.join('・')) + '）' : '') + 'を作った"' + (g ? ' checked' : '') + '><span class="box" aria-hidden="true"></span></label>' : '') +
       (hasOp ? '<span class="op">' + l.options.map(x => '<span>' + esc(x) + '</span>').join('') + '</span>' : '') + '</li>';
   }).join('');
-  const nDone = made ? lines.length : doneL.length, prog = lineChk && !made && lines.length > 1 && nDone > 0 ? '<small class="prog num">' + nDone + '/' + lines.length + '</small>' : '';
+  const nB = lines.filter(l => !isFree(l)).length, nDone = made ? nB : doneL.filter(i => lines[i] && !isFree(lines[i])).length;
+  const prog = lineChk && !made && nB > 1 && nDone > 0 ? '<small class="prog num">' + nDone + '/' + nB + '</small>' : '';
   // 店頭払いは払い方（現金・カード・QR・電子マネー）を押して変えられる。未選択は現金として数える
   const sp = o.storePay || '現金', storeOrder = o.payMethod === '店頭払い' && o.status !== ST.CANCEL, ptOpen = S.ptOpen === o.id;
   const sPaid = storePaid(o);
-  const pay = o.payState === PS.PAID ? '<span class="pay paid">' + (POS_MODE ? 'オンライン決済済み ' : 'お支払い済み ') + yen(o.total) + '</span>' :
+  const pay = isDlv(o) ? '<span class="pay paid dlv">' + esc(dlvName(o)) + 'でお会計済み ' + yen(o.total) + '</span>' : o.payState === PS.PAID ? '<span class="pay paid">' + (POS_MODE ? 'オンライン決済済み ' : 'お支払い済み ') + yen(o.total) + '</span>' :
     pending ? '<span class="pay pending">' + esc(o.payState) + '</span>' : (sPaid ? '<span class="pay paid">' + (POS_MODE ? 'POSでお会計済み ' : 'お会計済み ') : '<span class="pay store">' + (POS_MODE ? 'POSでお会計 ' : '店頭でお会計 ')) + yen(o.total) + '</span>' +
     (storeOrder && !POS_MODE ? '<button type="button" class="ptype' + (sp !== '現金' ? ' cl' : '') + (ptOpen ? ' open' : '') + '" data-ptype="' + esc(o.id) + '" aria-expanded="' + ptOpen + '" aria-label="お支払いの方法：' + esc(sp) + '（押すと変えられます）">' + esc(sp) + '<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>' : '');
   const ptSel = storeOrder && ptOpen && !POS_MODE ? '<div class="ptype-sel" role="group" aria-label="お支払いの方法">' + STORE_PAY.map(t => '<button type="button" data-pset="' + esc(t) + '" data-id="' + esc(o.id) + '"' + (sp === t ? ' class="on"' : '') + '>' + esc(t) + '</button>').join('') + '</div>' +
@@ -2587,10 +2668,13 @@ function colorOf(l) {
   const c = S.colors && ((l.id && S.colors.byId[l.id]) || S.colors.byName[l.name]) || '';
   return /^#[0-9A-Fa-f]{6}$/.test(c) ? c : '';
 }
+// 画像URL：https:// か data: のものだけ（画像URL列に値段などが入っていても、元の写真を出す）
+const imgUrl = v => /^(https?:\/\/|data:image\/)/.test(String(v || '').trim()) ? String(v).trim() : '';
 const dotHtml = c => c ? '<i class="cdot" style="background:' + c + '" aria-hidden="true"></i>' : '';
 // 店頭のお客さま（ダッシュボードから入力）は「店頭 12番」。名前があれば「店頭 中目黒様 12番」
 const shortNo = id => Number(String(id || '').split('-')[1]) || 0;
 function nameHtml(o) {
+  if (isDlv(o)) return '<span class="c-walk dlv ' + esc(o.source) + '">' + esc(dlvName(o)) + '</span><b class="c-no num">' + esc(o.dlvNo || '番号なし') + '</b>' + (o.name ? '<span class="c-no2">' + esc(o.name) + '<small>様</small></span>' : '');
   if (o.source !== 'store') return esc(o.name) + '<small>様</small>';
   const no = shortNo(o.id);
   return '<span class="c-walk">店頭</span>' + (o.name ? esc(o.name) + '<small>様</small><span class="c-no2">' + no + '番</span>' : '<b class="c-no num">' + no + '</b><small>番</small>');
@@ -2604,16 +2688,17 @@ function custChip(tier, n) {
 }
 const custBadge = o => o.cust && o.cust.n && isValid(o) ? custChip(o.cust.tier, o.cust.n) : '';
 const custPrev = o => o.cust && o.cust.prev && isValid(o) ? '・前回 ' + esc(md(o.cust.prev)) + '（' + dayDiff(o.cust.prev, o.date) + '日ぶり）' : '';
-const custName = o => o.name ? o.name + '様' : o.source === 'store' ? '店頭 ' + shortNo(o.id) + '番' : '';
+const custName = o => isDlv(o) ? dlvLabel(o) : o.name ? o.name + '様' : o.source === 'store' ? '店頭 ' + shortNo(o.id) + '番' : '';
 function jstDateOf(ms) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
 }
-function srcLabel(s) { return ({ qr: '店頭QR', line: 'LINE', ig: 'Instagram', google: 'Googleマップ', web: '検索・その他のWeb', store: '店頭で直接', other: 'その他', table: 'テーブルQR', flyer: 'チラシ', corp: '法人弁当ページ' })[s] || s; } // 中目黒で足した流入元
+function srcLabel(s) { return ({ qr: '店頭QR', line: 'LINE', ig: 'Instagram', google: 'Googleマップ', web: '検索・その他のWeb', store: '店頭で直接', uber: 'Uber Eats', rocketnow: 'ロケットナウ', other: 'その他', table: 'テーブルQR', flyer: 'チラシ', corp: '法人弁当ページ' })[s] || s; } // 中目黒で足した流入元
 function renderSide() {
   renderPrep();
   // 製造数
   const map = {};
   S.orders.filter(isValid).forEach(o => (o.lines || []).forEach((l, i) => {
+    if (isFree(l)) return;
     const m = map[l.name] || (map[l.name] = { total: 0, open: 0, opts: {} });
     m.total += l.qty; if (o.status !== ST.DONE && !o.made && (o.madeLines || []).indexOf(i) < 0) m.open += l.qty;
     (l.options || []).forEach(x => { m.opts[x] = (m.opts[x] || 0) + l.qty; });
@@ -2844,14 +2929,15 @@ async function loadMenu() {
   finally { $('#mList').classList.remove('loading'); }
 }
 function renderMenu() {
+  if (S.mdata && S.mdata.items && S.mdata.items.some(m => 'short' in m)) S.short = shortFrom(S.mdata.items); // 保存した通し名を、次の伝票からすぐ使う
   const d = S.mdata; if (!d) return;
   const n = d.items.length;
   $('#mList').innerHTML = n ? d.items.map((m, i) => {
-    const img = m.image || THUMBS[m.id] || '';
+    const img = imgUrl(m.image) || THUMBS[m.id] || '';
     const tags = (!m.visible ? '<span class="hide">注文ページに出していません</span>' : '') + (m.soldOut ? '<span class="sold">販売停止中</span>' : '') +
       (m.badges || []).map(b => '<span>' + esc(b) + '</span>').join('') + (m.options.length ? '<span>オプション ' + m.options.length + '</span>' : '');
     return '<li class="mi' + (m.visible ? '' : ' off') + '"><div class="mi-ph"' + (img ? ' style="background-image:url(\'' + esc(img) + '\')"' : '') + '>' + (img ? '' : POT_SVG) + '</div>' +
-      '<div class="mi-b"><b>' + dotHtml(m.color || m.autoColor || '') + esc(m.name) + '</b><div class="mi-p num">' + yen(m.price) + '</div>' +
+      '<div class="mi-b"><b>' + dotHtml(m.color || m.autoColor || '') + esc(m.name) + '</b>' + (m.short ? '<small class="mi-short">伝票：' + esc(m.short) + '</small>' : '') + '<div class="mi-p num">' + yen(m.price) + '</div>' +
       '<div class="mi-c' + (m.cost == null ? ' none' : '') + '">' + (m.cost == null ? '原価が未登録です' : '原価 ' + yen(Math.round(m.cost)) + '・原価率 ' + costRate(m.cost, m.price) + '%') + '</div>' +
       (tags ? '<div class="mi-tags">' + tags + '</div>' : '') + '</div>' +
       '<div class="mi-acts"><button type="button" data-mmove="-1" data-id="' + esc(m.id) + '" aria-label="上へ"' + (i === 0 ? ' disabled' : '') + '>' + UP_SVG + '</button>' +
@@ -2891,9 +2977,10 @@ let ME = null;
 function openMenuEdit(id) {
   const items = S.mdata ? S.mdata.items : [];
   const m = id ? items.find(x => x.id === id) : null;
-  ME = { id: m ? m.id : '', photo: null, image: m ? (m.image || THUMBS[m.id] || '') : '', visible: m ? m.visible : true, category: m ? m.category : 'お弁当', color: m ? (m.color || '') : '', autoColor: m ? (m.autoColor || '') : '' };
+  ME = { id: m ? m.id : '', photo: null, image: m ? (imgUrl(m.image) || THUMBS[m.id] || '') : '', visible: m ? m.visible : true, category: m ? m.category : 'お弁当', color: m ? (m.color || '') : '', autoColor: m ? (m.autoColor || '') : '' };
   $('#meTitle').textContent = m ? '商品を編集' : '商品を追加';
   $('#meName').value = m ? m.name : '';
+  $('#meShort').value = m ? (m.short || '') : '';
   $('#mePrice').value = m ? m.price : '';
   $('#meLimit').value = m && m.dailyLimit ? m.dailyLimit : '';
   $('#meDesc').value = m ? m.desc : '';
@@ -2937,7 +3024,7 @@ async function saveMenuEdit() {
   const opts = [...$('#meOpts').querySelectorAll('.opt-row')].map(r => { const i = r.querySelectorAll('input'); return { name: i[0].value.trim(), price: Math.round(num0(i[1].value)) }; }).filter(o => o.name);
   const costV = $('#meCost').value.trim();
   if (costV !== '' && !(Number(costV) >= 0)) { toast('原価は0以上の数字で入れてください', null, true); $('#meCost').focus(); return; }
-  const item = { id: ME.id, category: ME.category, name: name, price: Math.round(Number(price)), dailyLimit: Math.max(0, Math.round(num0($('#meLimit').value))), desc: $('#meDesc').value.trim(), options: opts, badges: $('#meBadges').value.trim(), visible: ME.visible, cost: costV, color: ME.color || '' };
+  const item = { id: ME.id, category: ME.category, name: name, short: $('#meShort').value.trim(), price: Math.round(Number(price)), dailyLimit: Math.max(0, Math.round(num0($('#meLimit').value))), desc: $('#meDesc').value.trim(), options: opts, badges: $('#meBadges').value.trim(), visible: ME.visible, cost: costV, color: ME.color || '' };
   const btn = $('#meSave'); btn.disabled = true; btn.textContent = '保存中…';
   try {
     let d = await postTab({ action: 'menu', op: 'save', item: item });
@@ -3499,8 +3586,25 @@ function renderSales() {
   renderSalesTable(d, act, res);
   renderRank(d);
   renderBreakdowns(d);
+  renderDlvSales(d);
   renderCustomers(d);
   renderPeriod();
+}
+// デリバリー（Uber Eats・ロケットナウ）：上の売上・注文数には入れず、ここに別に出す
+function renderDlvSales(d) {
+  const x = d.delivery;
+  $('#sDlvP').hidden = !(x && x.orders);
+  if (!x || !x.orders) return;
+  $('#sDlv').innerHTML = x.apps.map(a => '<li><span class="no"></span><span class="nm">' + esc(a.label) + '</span><span class="v">' + a.orders + '件<small>' + a.qty + '個・' + yen(a.sales) + '</small></span><span class="meter"><i style="width:' + Math.max(2, a.orders / x.orders * 100) + '%"></i></span></li>').join('') +
+    (x.apps.length > 1 ? '<li><span class="no"></span><span class="nm"><b>合計</b></span><span class="v">' + x.orders + '件<small>' + x.qty + '個・' + yen(x.sales) + '</small></span></li>' : '');
+  const c = x.cfg || {};
+  $('#sDlvSum').innerHTML = x.net == null ? '' : '<table class="st mini-t"><tbody>' +
+    '<tr><td>売上（アプリの値段）</td><td class="strong">' + yen(x.sales) + '</td></tr>' +
+    '<tr><td>手数料<small class="sub">' + (c.rate != null ? c.rate + '%' + (c.tax ? '＋消費税' : '') : '') + (c.pay ? '・決済 ' + c.pay + '%' : '') + '</small></td><td>−' + yen(x.fee) + '</td></tr>' +
+    '<tr><td>入金見込み</td><td class="strong">' + yen(x.net) + '</td></tr>' +
+    '<tr><td>原価<small class="sub">税抜</small></td><td>−' + yen(x.cost) + '</td></tr>' +
+    '<tr><td>粗利<small class="sub">' + (x.netEx != null ? '税抜の入金見込み ' + yen(x.netEx) + ' − 原価' : '入金見込み − 原価') + '</small></td><td class="strong">' + yen(x.profit) + '</td></tr></tbody></table>';
+  $('#sDlvNote').textContent = '値段はスプレッドシートのメニューシート「Uber価格」「ロケットナウ価格」（空欄はお店の値段×倍率）。手数料は設定シートの「デリバリー手数料」' + (c.pay ? '' : '（決済手数料込み）') + '。お弁当の数は製造数・在庫には入ります。';
 }
 function renderCustomers(d) {
   const c = d.customers;
@@ -3726,7 +3830,8 @@ function madeNext(made, done, n, op) {
 const madeOps = {}; // 注文ごとの送信中の数
 async function sendMade(id, op) {
   const o = S.orders.find(x => x.id === id); if (!o) return;
-  const st = madeNext(!!o.made, o.madeLines, (o.lines || []).length, op);
+  const fr = (o.lines || []).map((l, i) => isFree(l) ? i : -1).filter(i => i >= 0);
+  const st = madeNext(!!o.made, (o.madeLines || []).concat(fr.filter(i => (o.madeLines || []).indexOf(i) < 0)).sort((x, y) => x - y), (o.lines || []).length, op);
   o.made = st.made; o.madeLines = st.lines;
   madeOps[id] = (madeOps[id] || 0) + 1;
   render();
@@ -3749,9 +3854,17 @@ async function sendMade(id, op) {
 }
 const setMade = (id, made) => sendMade(id, { made: made });
 /* ===== 店頭注文の入力（お店に買いに来たお客さま） ===== */
-const W = { lines: [], when: 'now', day: '', chop: '必要', pay: '現金', busy: false, paying: null, rid: '', menu: null, menuErr: '', edit: null };
+const W = { lines: [], when: 'now', day: '', chop: '必要', pay: '現金', mode: 'walk', dlv: '', busy: false, paying: null, rid: '', menu: null, menuErr: '', edit: null };
 const PEN_SVG = '<svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
-const lineKey = l => l.id + '|' + (l.opts || l.options || []).join('・');
+// フリーキー：金額を手で入れる行（id は FREE）。お弁当の数・製造数・在庫には数えない
+const FREE_ID = 'FREE', FREE_NAME = 'フリーキー', FREE_MAX = 100000;
+const isFree = l => !!l && l.id === FREE_ID;
+const FREE_SVG = '<svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+const lineKey = l => isFree(l) ? FREE_ID + '|' + (l.name || FREE_NAME) + '|' + (Number(l.unit) || 0) : l.id + '|' + (l.opts || l.options || []).join('・');
+// サーバーに送る1行（フリーキーは金額と内容も送る）
+const lineReq = l => isFree(l) ? { id: FREE_ID, name: l.name || FREE_NAME, unit: Number(l.unit) || 0, qty: l.qty } : { id: l.id, options: l.opts.slice(), qty: l.qty };
+// 同じ商品・同じオプションの行はまとめる（フリーキーは金額がちがうのでまとめない）
+const mergeLines = ls => { const out = []; ls.forEach(x => { const y = isFree(x) ? null : out.find(z => !isFree(z) && z.id === x.id && z.opts.join('|') === x.opts.join('|')); if (y) y.qty = Math.min(99, y.qty + x.qty); else out.push(x); }); return out; };
 // 店頭注文の入力と、注文の修正で、見せる部分を切り替える
 function walkMode(edit) {
   $('#walk .walk-box').classList.toggle('editing', !!edit);
@@ -3762,6 +3875,7 @@ function walkMode(edit) {
     const nb = $('#wkWhen [data-w="now"]'); if (nb) nb.hidden = true;
     $('#wkUnpaid').classList.add('primary'); $('#wkUnpaid').classList.remove('line');
   }
+  $('#wkDlvSave').hidden = true; $('#wkDlvBox').hidden = true;
   ['#wkEdWhen', '#wkEditSave'].forEach(x => { $(x).hidden = !edit; });
   if (edit) { $('#wkTime').hidden = true; $('#wkHandedRow').hidden = true; $('#wkDayPick').hidden = true; }
   $('#wkTitle').textContent = edit ? '注文を修正' : POS_MODE ? '電話・店頭の予約を入力' : '店頭注文を入力';
@@ -3797,18 +3911,25 @@ function renderWkCps(sub) {
 const PLUS_SVG = '<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>', MINUS_SVG = '<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>';
 // 送信ID：同じ内容で押し直したときは2重に登録しない。内容を変えたら新しいIDに
 function walkDirty() { W.rid = 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); if (W.edit) W.edit.dirty = true; }
-function openWalk() {
+// デリバリー（Uber Eats・ロケットナウ）は、店頭注文とは別の入力画面（打ち間違えないように）。払い方・クーポン・受け取りはなし
+function openDlv() { openWalk('dlv'); }
+function openWalk(mode) {
+  W.mode = mode === 'dlv' ? 'dlv' : 'walk';
   W.edit = null; walkMode(false);
-  W.lines = []; W.when = POS_MODE ? 'later' : 'now'; W.day = ''; W.chop = '必要'; W.pay = '現金'; W.busy = false; walkDirty();
-  $('#wkOtherDate').value = ''; $('#wkDayTime').innerHTML = '';
+  W.lines = []; W.when = POS_MODE ? 'later' : 'now'; W.day = ''; W.chop = '必要'; W.pay = '現金'; W.dlv = ''; W.busy = false; walkDirty();
+  $('#wkOtherDate').value = ''; $('#wkDayTime').innerHTML = ''; $('#wkDlvNo').value = '';
   ['#wkName', '#wkPhone', '#wkCoupon', '#wkNote'].forEach(x => { $(x).value = ''; });
   $('#wkHanded').checked = false; $('#wkMore').open = false;
   custSeq++; clearTimeout(custTimer); $('#wkCust').hidden = true; $('#wkCust').innerHTML = '';
   $('#wkForm').hidden = false; $('#wkDone').hidden = true;
-  $('#wkDay').textContent = '今日 ' + md(S.today || jstNow().date) + ' の受け取り';
+  $('#wkDay').textContent = '今日 ' + md(S.today || jstNow().date) + (W.mode === 'dlv' ? ' のデリバリー' : ' の受け取り');
+  if (W.mode === 'dlv') {
+    $('#wkTitle').textContent = 'デリバリー情報を入力';
+    $('#wkLead').textContent = 'Uber Eats・ロケットナウのタブレットに入った注文です。お会計はアプリで済んでいるので、支払方法は選びません。' + (POS_MODE ? 'お弁当の売上とは分けて、デリバリーとして別に数えます。' : '売上・レジ締めには入れず、デリバリーとして別に数えます。');
+  }
   $('#walk').hidden = false;
   if (!W.menu && S.mdata) W.menu = S.mdata.items;
-  if (W.when === 'later') { fillTimes(); if (!$('#wkTime').options.length) { W.when = 'day'; $('#wkMore').open = true; } } // 今日の受け取り時間が残っていなければ、別の日から
+  if (W.mode !== 'dlv' && W.when === 'later') { fillTimes(); if (!$('#wkTime').options.length) { W.when = 'day'; $('#wkMore').open = true; } } // 今日の受け取り時間が残っていなければ、別の日から
   renderWalk();
   $('#walk .modal-box').scrollTop = 0;
   loadWalkMenu();
@@ -3817,16 +3938,18 @@ function closeWalk() { $('#walk').hidden = true; W.edit = null; }
 /** 注文の修正：店頭注文の入力画面を「修正」として開く */
 function openEdit(o) {
   const card = o.payMethod === 'オンライン決済';
-  W.edit = { id: o.id, rev: o.rev || 0, o: o, locked: card, dirty: false, orig: {} };
+  W.mode = 'walk';
+  W.edit = { id: o.id, rev: o.rev || 0, o: o, locked: card, dirty: false, orig: {}, dlv: isDlv(o) ? o.source : '' };
   (o.lines || []).forEach(l => { W.edit.orig[lineKey(l)] = l; });
   walkMode(true);
-  W.lines = (o.lines || []).map(l => ({ id: l.id, opts: (l.options || []).slice(), qty: l.qty, name: l.name }));
+  W.lines = (o.lines || []).map(l => ({ id: l.id, opts: (l.options || []).slice(), qty: l.qty, name: l.name, unit: l.unit }));
   W.chop = o.chopsticks === '不要' ? '不要' : '必要'; W.busy = false;
   $('#wkName').value = o.name || ''; $('#wkPhone').value = o.phone || ''; $('#wkCoupon').value = o.coupon || ''; $('#wkNote').value = o.note || '';
   $('#wkHanded').checked = false; $('#wkMore').open = true;
   custSeq++; clearTimeout(custTimer); $('#wkCust').hidden = true; $('#wkCust').innerHTML = '';
   $('#wkForm').hidden = false; $('#wkDone').hidden = true;
-  $('#wkDay').textContent = 'No.' + o.id + (o.name ? '・' + o.name + ' 様' : '');
+  $('#wkDay').textContent = 'No.' + o.id + (isDlv(o) ? '・' + dlvLabel(o) : o.name ? '・' + o.name + ' 様' : '');
+  $('#wkDlvNo').value = isDlv(o) ? o.dlvNo || '' : '';
   $('#wkDate').value = o.date || S.today;
   const sl = ((S.controls && S.controls.slots) || []).slice();
   if (o.time && sl.indexOf(o.time) < 0) sl.push(o.time);
@@ -3850,7 +3973,8 @@ function openEdit(o) {
 async function editSave(force) {
   if (!W.edit || W.busy) return;
   const E = W.edit;
-  const items = W.lines.filter(l => l.qty > 0).map(l => ({ id: l.id, options: l.opts.slice(), qty: l.qty }));
+  const items = W.lines.filter(l => l.qty > 0).map(lineReq);
+  if (E.dlv && !dlvNoIn()) { $('#wkDlvNo').focus(); toast('注文番号を入れてください', null, true); return; }
   if (!E.locked && !items.length) { toast('お弁当が1つもありません。注文をやめるときは、カードの「キャンセル」を使ってください', null, true); return; }
   const phone = $('#wkPhone').value.replace(/[^\d]/g, '');
   const date = $('#wkDate').value, time = $('#wkEdTime').value;
@@ -3860,6 +3984,7 @@ async function editSave(force) {
   try {
     const body = { action: 'edit', key: S.key, order: E.id, rev: E.rev, date: date, time: time, force: !!force, coupon: $('#wkCoupon').value.trim(),
       customer: { name: $('#wkName').value.trim(), phone: phone, chopsticks: W.chop, note: $('#wkNote').value.trim() } };
+    if (E.dlv) body.dlvNo = dlvNoIn();
     if (!E.locked) body.items = items;
     d = await apiPost(body);
     if (d && (d.code === 'badkey' || d.code === 'nokey')) { closeWalk(); showStart(d.error); return; }
@@ -3924,6 +4049,7 @@ const wkCtlOpt = n => ((S.controls && S.controls.options) || []).find(x => x.nam
 const wkQty = id => W.lines.filter(l => l.id === id).reduce((t, l) => t + l.qty, 0);
 const wkOptQty = n => W.lines.filter(l => l.opts.indexOf(n) >= 0).reduce((t, l) => t + l.qty, 0);
 function wkUnit(l) {
+  if (isFree(l)) return Number(l.unit) || 0;
   if (W.edit) { const ol = W.edit.orig[lineKey(l)]; if (ol && ol.unit) return ol.unit; }
   const m = wkItem(l.id); if (!m) return 0;
   return m.price + l.opts.reduce((t, n) => { const o = (m.options || []).find(x => x.name === n); return t + (o ? o.price : 0); }, 0);
@@ -3941,9 +4067,7 @@ function wkToggle(i, name) {
   const j = l.opts.indexOf(name);
   if (j >= 0) l.opts.splice(j, 1);
   else { const order = ((wkItem(l.id) || {}).options || []).map(o => o.name); l.opts.push(name); l.opts.sort((a, b) => order.indexOf(a) - order.indexOf(b)); }
-  const out = [];
-  W.lines.forEach(x => { const y = out.find(z => z.id === x.id && z.opts.join('|') === x.opts.join('|')); if (y) y.qty = Math.min(99, y.qty + x.qty); else out.push(x); });
-  W.lines = out;
+  W.lines = mergeLines(W.lines);
   walkDirty(); renderWalk();
 }
 function wkStep(i, d) {
@@ -3989,6 +4113,8 @@ function renderWalk() {
   if ($('#walk').hidden || $('#wkForm').hidden) return;
   const items = (W.menu || []).filter(m => m.visible !== false);
   const E = W.edit, locked = !!(E && E.locked);
+  const noPrice = (!E && W.mode === 'dlv') || !!(E && E.dlv); // デリバリーはアプリの値段なので、お店の値段は出さない
+  const dApp = !E && W.mode === 'dlv' ? W.dlv : ''; // アプリを選んだら、行にそのアプリの値段
   $('#wkMenu').hidden = locked; $('#wkMenu').previousElementSibling.hidden = locked;
   $('#wkMenu').innerHTML = !W.menu ? '<div class="wk-msg">' + esc(W.menuErr || 'メニューを読み込んでいます…') + '</div>' :
     !items.length ? '<div class="wk-msg">注文ページに出している商品がありません</div>' :
@@ -3998,9 +4124,13 @@ function renderWalk() {
       if (c && c.state === 'stop') tag = '<em class="zero">販売停止中</em>';
       else if (c && c.stockLeft != null) { const left = c.stockLeft - q; tag = '<em class="' + (left <= 0 ? 'zero' : left <= 3 ? 'low' : '') + '">残り' + Math.max(0, left) + '</em>'; }
       else if (c && c.state === 'today') tag = '<em class="zero">今日売切中</em>';
-      return '<button type="button" class="wm' + (q ? ' in' : '') + '" data-wadd="' + esc(m.id) + '"><b>' + dotHtml(colorOf(m)) + esc(m.name) + '</b><span class="num">' + yen(m.price) + '</span>' + tag + (q ? '<i class="num">' + q + '</i>' : '') + '</button>';
-    }).join('');
+      return '<button type="button" class="wm' + (q ? ' in' : '') + '" data-wadd="' + esc(m.id) + '"><b>' + dotHtml(colorOf(m)) + esc(m.name) + '</b>' + (noPrice ? '' : '<span class="num">' + yen(m.price) + '</span>') + tag + (q ? '<i class="num">' + q + '</i>' : '') + '</button>';
+    }).join('') + (noPrice ? '' : '<button type="button" class="wm free" data-wfree="1"><b>' + FREE_SVG + 'フリーキー</b><span>金額を入力</span></button>');
   $('#wkLines').innerHTML = !W.lines.length ? '<li class="wk-msg">上の商品を押すと、ここに入ります</li>' : W.lines.map((l, i) => {
+    if (isFree(l)) return '<li class="wl free' + (locked ? ' lock' : '') + '"><div class="wl-top"><b>' + FREE_SVG + esc(l.name || FREE_NAME) + '</b><span class="num">' + (locked ? '×' + l.qty + '　' : '') + yen(wkUnit(l) * l.qty) + '</span></div>' + (locked ? '' :
+      '<div class="wl-bot"><div class="wl-opts"><button type="button" class="wo fk" data-wfk="' + i + '">金額・内容を変える <small>' + yen(wkUnit(l)) + '</small></button></div><div class="wl-step">' +
+      '<button type="button" data-wstep="' + i + '" data-d="-1" aria-label="1つ減らす">' + MINUS_SVG + '</button><b class="num">' + l.qty + '</b>' +
+      '<button type="button" data-wstep="' + i + '" data-d="1" aria-label="1つ増やす">' + PLUS_SVG + '</button></div></div>') + '</li>';
     const m = wkItem(l.id) || { name: l.name || '（メニューから消えた商品）', options: [] };
     if (locked) return '<li class="wl lock"><div class="wl-top"><b>' + dotHtml(colorOf({ id: l.id, name: m.name })) + esc(m.name) + (l.opts.length ? '（' + esc(l.opts.join('・')) + '）' : '') + '</b><span class="num">×' + l.qty + '　' + yen(wkUnit(l) * l.qty) + '</span></div></li>';
     const opts = (m.options || []).map(o => {
@@ -4009,9 +4139,10 @@ function renderWalk() {
       if (oc && oc.state === 'stop') note = ' <small class="ng">停止中</small>';
       else if (oc && oc.left != null) { const left = oc.left - wkOptQty(o.name); note = ' <small' + (left < 0 || (!on && left <= 0) ? ' class="ng"' : '') + '>残り' + Math.max(0, left) + '</small>'; }
       return '<button type="button" class="wo' + (on ? ' on' : '') + '" data-wopt="' + i + '" data-name="' + esc(o.name) + '" aria-pressed="' + on + '">' + esc(o.name) +
-        (o.price ? ' <small>' + (o.price > 0 ? '+' : '−') + Math.abs(o.price) + '</small>' : '') + note + '</button>';
+        (o.price && !noPrice ? ' <small>' + (o.price > 0 ? '+' : '−') + Math.abs(o.price) + '</small>' : '') + note + '</button>';
     }).join('');
-    return '<li class="wl"><div class="wl-top"><b>' + dotHtml(colorOf({ id: l.id, name: m.name })) + esc(m.name) + '</b><span class="num">' + yen(wkUnit(l) * l.qty) + '</span></div>' +
+    const du = dApp ? wkUnitDlv(l, dApp) : null;
+    return '<li class="wl"><div class="wl-top"><b>' + dotHtml(colorOf({ id: l.id, name: m.name })) + esc(m.name) + '</b>' + (du != null ? '<span class="num">' + yen(du * l.qty) + '</span>' : noPrice ? '' : '<span class="num">' + yen(wkUnit(l) * l.qty) + '</span>') + '</div>' +
       '<div class="wl-bot"><div class="wl-opts">' + opts + '</div><div class="wl-step">' +
       '<button type="button" data-wstep="' + i + '" data-d="-1" aria-label="1つ減らす">' + MINUS_SVG + '</button><b class="num">' + l.qty + '</b>' +
       '<button type="button" data-wstep="' + i + '" data-d="1" aria-label="1つ増やす">' + PLUS_SVG + '</button></div></div></li>';
@@ -4025,34 +4156,70 @@ function renderWalk() {
   if (E || W.when === 'day') over.length = 0; // 修正・別の日の残りの確認は、保存のときにサーバーで
   $('#wkWarn').hidden = !over.length;
   $('#wkWarn').textContent = over.length ? '在庫タブの残りを超えています：' + over.join('、') + '。実物があれば、このまま登録できます（残りは0になります）。' : '';
+  // デリバリーの入力画面：受け取り・払い方・クーポン・もうお渡しした はなし。注文番号 → アプリ →「伝票を印刷」
+  const DM = !E && W.mode === 'dlv', dl = DM ? W.dlv : '', dlE = E && E.dlv ? E.dlv : '';
+  if (DM) W.when = 'now';
+  document.querySelectorAll('#wkDlvApps [data-dlv]').forEach(b => { const on = b.dataset.dlv === dl; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('#wkDlvBox').hidden = !(DM || dlE);
+  $('#wkDlvAppsWrap').hidden = !DM;
+  $('#wkDlvLab').textContent = dlE ? DLV[dlE] + ' の注文番号' : '注文番号';
+  $('#wkWhenH').hidden = $('#wkWhen').hidden = !!E || DM;
+  $('#wkPayH').hidden = $('#wkPay').hidden = !!E || DM || POS_MODE;
+  $('#wkCpBox').hidden = DM || !!dlE || (POS_MODE && !E);
+  $('#wkUnpaid').hidden = !!E || DM; $('#wkSave').hidden = !!E || DM || POS_MODE;
+  $('#wkDlvSave').hidden = !DM;
   document.querySelectorAll('#wkWhen [data-w]').forEach(b => b.classList.toggle('on', b.dataset.w === W.when));
-  $('#wkTime').hidden = !!E || W.when !== 'later';
-  $('#wkHandedRow').hidden = !!E || W.when !== 'now';
-  $('#wkDayPick').hidden = !!E || W.when !== 'day';
+  $('#wkTime').hidden = !!E || DM || W.when !== 'later';
+  $('#wkHandedRow').hidden = !!E || DM || W.when !== 'now';
+  $('#wkDayPick').hidden = !!E || DM || W.when !== 'day';
   if (!E && W.when === 'day') renderWkDays();
-  if (!E) $('#wkDay').textContent = W.when === 'day' ? (W.day ? md(W.day) + ' の受け取り（予約）' : '受け取りの日を選んでください') : '今日 ' + md(S.today || jstNow().date) + ' の受け取り';
+  if (!E) $('#wkDay').textContent = W.mode === 'dlv' ? '今日 ' + md(S.today || jstNow().date) + ' のデリバリー' : W.when === 'day' ? (W.day ? md(W.day) + ' の受け取り（予約）' : '受け取りの日を選んでください') : '今日 ' + md(S.today || jstNow().date) + ' の受け取り';
   const dayNeed = !E && W.when === 'day' && (!W.day || !$('#wkDayTime').value);
   $('#wkMore summary small').textContent = !E && W.when === 'day' ? 'お名前を入れてください（電話番号も）' : 'なくてもOK';
   $('#wkHandedRow').classList.toggle('on', $('#wkHanded').checked);
   document.querySelectorAll('#wkChop [data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === W.chop));
   document.querySelectorAll('#wkPay [data-p]').forEach(b => { b.classList.toggle('on', b.dataset.p === W.pay); b.setAttribute('aria-pressed', b.dataset.p === W.pay); });
-  const n = W.lines.reduce((t, l) => t + l.qty, 0);
+  const n = W.lines.reduce((t, l) => t + l.qty, 0), nB = W.lines.reduce((t, l) => t + (isFree(l) ? 0 : l.qty), 0);
   const handedNow = W.when === 'now' && $('#wkHanded').checked;
   const sub0 = wkTotal(), cp0 = wkCp(), disc0 = cp0 && !cp0.gone ? cpDisc(cp0, sub0) : 0, cpProb = renderWkCps(sub0);
   $('#wkSave').disabled = !n || W.busy || !W.menu || !!cpProb || dayNeed;
   $('#wkUnpaid').disabled = !n || W.busy || !W.menu || handedNow || !!cpProb || dayNeed;
-  $('#wkSave').innerHTML = W.busy && W.paying === true ? '<b>登録しています…</b>' : '<b>支払い済み</b><small class="num">' + (n ? yen(sub0 - disc0) + '・' + n + '個' + (disc0 ? '（クーポン −' + yen(disc0) + '）' : '') : '商品を選んでください') + '</small>';
+  $('#wkSave').innerHTML = W.busy && W.paying === true ? '<b>登録しています…</b>' : '<b>支払い済み</b><small class="num">' + (n ? yen(sub0 - disc0) + (nB ? '・' + nB + '個' : '') + (disc0 ? '（クーポン −' + yen(disc0) + '）' : '') : '商品を選んでください') + '</small>';
   $('#wkUnpaid').innerHTML = W.busy && W.paying === false ? '<b>登録しています…</b>' : POS_MODE ? '<b>予約を登録</b><small>お会計は受け取りのときにPOSで</small>' : '<b>未払い</b><small>' + (handedNow ? 'お渡し済みは選べません' : W.when === 'day' ? '受け取りの日にお会計' : 'あとでお会計') + '</small>';
   $('#wkUnpaid').title = handedNow ? 'もうお渡ししたときは、支払い済みで登録します' : '受け取りのときにお会計する';
+  if (DM) {
+    const pr = prnOn() && PR.cfg.auto !== false, no = dlvNoIn(), amt = dl ? wkTotalDlv(dl) : null;
+    $('#wkDlvSave').style.setProperty('--dlvc', dl === 'rocketnow' ? 'var(--dlv-rocket)' : dl ? 'var(--dlv-uber)' : 'var(--ink)');
+    $('#wkDlvSave').disabled = !n || W.busy || !W.menu || !no || !dl;
+    $('#wkDlvSave').innerHTML = W.busy ? '<b>登録しています…</b>' : '<b>▶ ' + (pr ? '伝票を印刷' : '登録する') + '</b><small class="num">' +
+      (!n ? '商品を選んでください' : !no ? '注文番号を入れてください' : !dl ? 'Uber Eats か ロケットナウ を選んでください' : esc(DLV[dl]) + '・' + esc(no) + '・' + n + '個' + (amt != null ? '・' + yen(amt) : '')) + '</small>';
+  }
   if (E) {
     const sub = wkTotal(), cp = $('#wkCoupon').value.trim();
-    $('#wkEditSave').disabled = W.busy || (!locked && (!n || !W.menu));
+    $('#wkEditSave').disabled = W.busy || (!locked && (!n || !W.menu)) || (!!E.dlv && !dlvNoIn());
     $('#wkEditSave').innerHTML = W.busy ? '<b>保存しています…</b>' : '<b>変更を保存</b><small class="num">' + (n ? n + '個・' + yen(sub) + (cp ? '（クーポン前）' : '') : 'お弁当がありません') + '</small>';
   }
 }
+// デリバリーの値段（スプレッドシートの「Uber価格」「ロケットナウ価格」・倍率から。お客様のページには出ない）。古い Code.gs なら null
+function wkUnitDlv(l, app) {
+  const m = wkItem(l.id), d = m && m.dlv && m.dlv[app];
+  if (!d) return null;
+  return d.price + l.opts.reduce((t, n) => t + (d.opts && d.opts[n] != null ? d.opts[n] : 0), 0);
+}
+const wkTotalDlv = app => W.lines.reduce((t, l) => { const u = wkUnitDlv(l, app); return t == null || u == null ? null : t + u * l.qty; }, 0);
+// デリバリーの注文番号：英数字とハイフンだけ・大文字（「#A1B2C」→「A1B2C」）
+const dlvNoIn = () => $('#wkDlvNo').value.replace(/[０-９Ａ-Ｚａ-ｚ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[^0-9A-Za-z-]/g, '').toUpperCase().slice(0, 20);
+function setDlv(app) {
+  if (W.busy || W.mode !== 'dlv') return;
+  W.dlv = app; walkDirty(); renderWalk();
+}
 async function walkSave(paid, force) {
-  const items = W.lines.filter(l => l.qty > 0).map(l => ({ id: l.id, options: l.opts.slice(), qty: l.qty }));
+  const items = W.lines.filter(l => l.qty > 0).map(lineReq);
   if (!items.length || W.busy) return;
+  const dm = W.mode === 'dlv', dl = dm ? W.dlv : '', dlNo = dm ? dlvNoIn() : '';
+  if (dm && !dlNo) { $('#wkDlvNo').focus(); toast('注文番号を入れてください', null, true); return; }
+  if (dm && !dl) { toast('Uber Eats か ロケットナウ を選んでください', null, true); return; }
+  if (dl) paid = true;
   paid = paid !== false || (W.when === 'now' && $('#wkHanded').checked);
   const dayMode = W.when === 'day';
   const time = W.when === 'later' ? $('#wkTime').value : dayMode ? $('#wkDayTime').value : 'now';
@@ -4063,8 +4230,8 @@ async function walkSave(paid, force) {
   if (phone && !/^0\d{9,10}$/.test(phone)) { $('#wkMore').open = true; $('#wkPhone').focus(); toast('電話番号を確かめてください（空欄でも登録できます）', null, true); return; }
   W.busy = true; W.paying = paid; renderWalk();
   try {
-    const d = await apiPost({ action: 'walkin', key: S.key, rid: W.rid, items: items, time: time, date: dayMode ? W.day : undefined, force: !!force, handed: W.when === 'now' && $('#wkHanded').checked, paid: paid, payType: W.pay,
-      coupon: $('#wkCoupon').value.trim(), customer: { name: $('#wkName').value.trim(), phone: phone, chopsticks: W.chop, note: $('#wkNote').value.trim() } });
+    const d = await apiPost({ action: 'walkin', key: S.key, rid: W.rid, items: items, time: time, date: dayMode ? W.day : undefined, force: !!force, handed: !dl && W.when === 'now' && $('#wkHanded').checked, paid: paid, payType: dl ? undefined : W.pay,
+      coupon: dl ? '' : $('#wkCoupon').value.trim(), delivery: dl ? { app: dl, no: dlNo } : undefined, customer: { name: $('#wkName').value.trim(), phone: phone, chopsticks: W.chop, note: $('#wkNote').value.trim() } });
     if (d && !d.ok && d.needConfirm) {
       W.busy = false; W.paying = null; renderWalk();
       if (await confirmBox('このまま登録しますか？', d.warnings.map(w => '・' + w).join('\n'), '登録する', 'primary')) { W.busy = false; return walkSave(paid, true); }
@@ -4075,23 +4242,40 @@ async function walkSave(paid, force) {
       if (d && /クーポン|電話番号|お名前/.test(d.error || '')) $('#wkMore').open = true;
       throw new Error(d && d.error === '不明なリクエストです' ? OLD_GAS : (d && d.error) || '登録できませんでした');
     }
-    showWalkDone(d.order, d.order.payState ? d.order.payState === PS.STORE_PAID : paid);
+    const dlOk = dl && d.order.payMethod === 'デリバリー';
+    showWalkDone(Object.assign({}, d.order, dlOk ? { source: dl, dlvNo: d.order.dlvNo || dlNo } : {}), d.order.payState ? d.order.payState === PS.STORE_PAID : paid);
+    if (dl && !dlOk) await confirmBox('Code.gs を新しくしてください', 'Code.gs が古いので、デリバリーではなく「店頭注文・現金・支払い済み」で登録されました（No.' + d.order.id + '）。このままだとレジ締めの現金が合わなくなるので、注文カードの「キャンセル」で取り消して、Code.gs を新しくしてから入れ直してください。', 'わかった', 'primary');
     if (dayMode && d.order.date !== W.day) await confirmBox('受け取りの日を直してください', 'Code.gs が古いので、今日（' + md(S.today || jstNow().date) + '）の受け取りで登録されました（No.' + d.order.id + '）。注文カードの「修正」で、受け取りの日を ' + md(W.day) + ' に直してください。Code.gs を新しくすると、別の日のまま登録できます。', 'わかった', 'primary');
-    if (prnOn() && PR.cfg.auto !== false && PR.cfg.walkin) {
-      const lines = W.lines.filter(l => l.qty > 0).map(l => ({ name: (wkItem(l.id) || {}).name || l.id, options: l.opts.slice(), qty: l.qty }));
+    if (prnOn() && PR.cfg.auto !== false && (dlOk || PR.cfg.walkin)) { // デリバリーは「店頭注文の伝票」の設定にかかわらず出す
+      const lines = W.lines.filter(l => l.qty > 0).map(l => ({ id: l.id, name: (wkItem(l.id) || {}).name || l.id, options: l.opts.slice(), qty: l.qty }));
       prnEnqueue(Object.assign({ date: S.today, created: Date.now(), source: 'store', payMethod: '店頭払い', payState: paid ? PS.STORE_PAID : PS.UNPAID,
-        name: $('#wkName').value.trim(), phone: phone, chopsticks: W.chop, note: $('#wkNote').value.trim(), lines: lines, coupon: $('#wkCoupon').value.trim() }, d.order));
+        name: $('#wkName').value.trim(), phone: phone, chopsticks: W.chop, note: $('#wkNote').value.trim(), lines: lines, coupon: $('#wkCoupon').value.trim() }, d.order, dlOk ? { source: dl, payMethod: 'デリバリー', payState: PS.DELIVERY, dlvNo: d.order.dlvNo || dlNo, coupon: '' } : {}));
     }
     if (dayMode) { S.gen++; S.loading = false; refresh(); } // 別の日：見ている日のまま
     else if (S.viewDate !== S.today) goDate(S.today);
     else { S.gen++; S.loading = false; refresh(); }
   } catch (err) {
-    toast((err && err.name !== 'TypeError' && err.name !== 'AbortError' && err.message) || '通信できませんでした。もう一度「' + (paid ? '支払い済み' : '未払い') + '」を押してください（2重には登録されません）', null, true);
+    toast((err && err.name !== 'TypeError' && err.name !== 'AbortError' && err.message) || '通信できませんでした。もう一度「' + (dl ? '伝票を印刷' : paid ? '支払い済み' : '未払い') + '」を押してください（2重には登録されません）', null, true);
   } finally { W.busy = false; W.paying = null; renderWalk(); }
 }
 function showWalkDone(o, paid) {
   const no = o.no || shortNo(o.id), done = o.status === ST.DONE;
   $('#wkForm').hidden = true; $('#wkDone').hidden = false;
+  $('#wdNo').previousElementSibling.textContent = isDlv(o) ? dlvName(o) + ' の注文番号' : '伝票番号';
+  $('#wdNo').nextElementSibling.hidden = isDlv(o);
+  $('#wdNo').parentElement.classList.toggle('dlv', isDlv(o));
+  if (isDlv(o)) {
+    const pr = prnOn() && PR.cfg.auto !== false;
+    $('#wdOk').textContent = dlvName(o) + 'で登録しました';
+    $('#wdNo').textContent = o.dlvNo || '';
+    $('#wdId').textContent = 'No.' + o.id + '・' + o.time + '・' + yen(o.total) + '（' + o.qty + '個）・アプリでお会計済み';
+    $('#wdItems').innerHTML = String(o.itemsText || '').split('\n').filter(Boolean).map(t => { const m = t.match(/^(.*) ×(\d+)$/); return '<li><span class="num">×' + esc(m ? m[2] : '') + '</span>' + esc(m ? m[1] : t) + '</li>'; }).join('');
+    $('#wdHint').textContent = (pr ? '伝票を印刷しています。' : 'この端末は伝票を自動で印刷しない設定です（もう1台のタブレットから出ます。出ないときは注文カードの「伝票を印刷」）。') +
+      '配達員さんが来たら、注文番号「' + (o.dlvNo || '') + '」を確かめてお渡しし、注文カードの「受け渡し済みにする」を押してください。' + (POS_MODE ? 'お弁当の売上とは分けて、デリバリーとして別に数えます。' : '売上・レジ締めには入れず、デリバリーとして別に数えます。');
+    $('#walk .modal-box').scrollTop = 0;
+    setTimeout(() => $('#wdNext').focus(), 30);
+    return;
+  }
   $('#wdOk').textContent = done ? '受け渡し済みで登録しました' : paid ? '支払い済みで登録しました' : '未払いで登録しました';
   $('#wdNo').textContent = no;
   const other = o.date && o.date !== (S.today || jstNow().date);
@@ -4123,10 +4307,43 @@ function showWalkDone(o, paid) {
  */
 const PAY_APP = 'Airペイ';
 const P = { lines: [], coupon: '', chop: '必要', rid: '', busy: false, coupons: null, rcpt: null, menuAt: 0, co: null, done: null, ryo: null };
+/* ===== フリーキー（金額を手で入れる行。店頭注文・修正・レジ） ===== */
+const FK = { to: 'walk', i: -1 };
+const fkLines = () => FK.to === 'pos' ? P.lines : W.lines;
+const fkVal = () => { const v = $('#fkAmt').value.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[^\d]/g, ''); return v === '' ? 0 : Math.min(9999999, Number(v)); };
+function openFree(to, i) {
+  FK.to = to; FK.i = i;
+  const l = i >= 0 && isFree(fkLines()[i]) ? fkLines()[i] : null;
+  if (!l) FK.i = -1;
+  $('#fkAmt').value = l ? String(Number(l.unit) || '') : '';
+  $('#fkName').value = l && l.name && l.name !== FREE_NAME ? l.name : '';
+  $('#fkDel').hidden = !l;
+  $('#freeKey').dataset.edit = l ? '1' : '';
+  fkSync();
+  $('#freeKey').hidden = false;
+  setTimeout(() => { try { $('#fkAmt').focus(); } catch (e) {} }, 60);
+}
+function fkSync() {
+  const v = fkVal(), ok = v >= 1 && v <= FREE_MAX;
+  $('#fkOk').disabled = !ok;
+  $('#fkOk').textContent = (FK.i >= 0 ? '変更する' : '追加する') + (ok ? '（' + yen(v) + '）' : '');
+}
+function fkDone() { closeFree(); if (FK.to === 'pos') { posDirty(); renderPos(); } else { walkDirty(); renderWalk(); } }
+function fkSave() {
+  const v = fkVal();
+  if (!(v >= 1 && v <= FREE_MAX)) { toast('金額は 1〜' + yen(FREE_MAX).replace('¥', '') + '円で入れてください', null, true); return; }
+  const name = $('#fkName').value.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 20) || FREE_NAME, ls = fkLines();
+  if (FK.i >= 0 && isFree(ls[FK.i])) { ls[FK.i].unit = v; ls[FK.i].name = name; }
+  else ls.push({ id: FREE_ID, opts: [], qty: 1, unit: v, name: name });
+  fkDone();
+}
+function fkDelete() { const ls = fkLines(); if (FK.i >= 0 && isFree(ls[FK.i])) ls.splice(FK.i, 1); fkDone(); }
+function closeFree() { $('#freeKey').hidden = true; }
 const posBusyUI = () => !$('#posCo').hidden || !$('#ryo').hidden;
 function posDirty() { P.rid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 posDirty();
 function posUnit(l) {
+  if (isFree(l)) return Number(l.unit) || 0;
   const m = wkItem(l.id); if (!m) return 0;
   return m.price + l.opts.reduce((t, n) => { const o = (m.options || []).find(x => x.name === n); return t + (o ? o.price : 0); }, 0);
 }
@@ -4139,7 +4356,7 @@ const cpDisc = (c, sub) => !c || sub < (c.minTotal || 0) ? 0 : c.type === 'perce
 const posTotal = () => { const sb = posSub(); return sb - cpDisc(posCp(), sb); };
 const cpVal = c => c.type === 'percent' ? c.value + '%引き' : yen(c.value) + '引き';
 const posPhone = () => $('#posPhone').value.replace(/[^\d]/g, '');
-const orderNoLabel = o => o.source === 'store' ? '店頭 ' + (o.no || shortNo(o.id)) + '番' : 'No.' + o.id;
+const orderNoLabel = o => isDlv(o) ? dlvLabel(o) : o.source === 'store' ? '店頭 ' + (o.no || shortNo(o.id)) + '番' : 'No.' + o.id;
 const payLabel = o => o.payState === PS.PAID ? 'オンライン決済' : (o.storePay || '現金');
 // お会計待ち：今日の受け取りで、店頭払いのまだお会計していない注文
 function posDue() {
@@ -4154,7 +4371,7 @@ async function loadPosMenu(force) {
       W.menu = d.items; W.menuErr = ''; P.menuAt = Date.now();
       P.coupons = Array.isArray(d.coupons) ? d.coupons : null; P.rcpt = d.receipt || P.rcpt;
       if (P.coupon && !posCp()) { P.coupon = ''; posDirty(); toast('選んでいたクーポンが使えなくなったので外しました', null, true); }
-      if (P.lines.some(l => !wkItem(l.id))) { P.lines = P.lines.filter(l => wkItem(l.id)); posDirty(); toast('メニューから消えた商品を、お会計から外しました', null, true); }
+      if (P.lines.some(l => !isFree(l) && !wkItem(l.id))) { P.lines = P.lines.filter(l => isFree(l) || wkItem(l.id)); posDirty(); toast('メニューから消えた商品を、お会計から外しました', null, true); }
     } else if (d && (d.code === 'badkey' || d.code === 'nokey')) { showStart(d.error); return; }
     else if (!W.menu) W.menuErr = d && d.code === 'oldgas' ? OLD_GAS : (d && d.error) || 'メニューを読み込めませんでした';
   } catch (e) { if (!W.menu) W.menuErr = 'メニューを読み込めませんでした。通信を確かめてください'; }
@@ -4170,9 +4387,7 @@ function posToggle(i, name) {
   const j = l.opts.indexOf(name);
   if (j >= 0) l.opts.splice(j, 1);
   else { const order = ((wkItem(l.id) || {}).options || []).map(o => o.name); l.opts.push(name); l.opts.sort((a, b) => order.indexOf(a) - order.indexOf(b)); }
-  const out = [];
-  P.lines.forEach(x => { const y = out.find(z => z.id === x.id && z.opts.join('|') === x.opts.join('|')); if (y) y.qty = Math.min(99, y.qty + x.qty); else out.push(x); });
-  P.lines = out; posDirty(); renderPos();
+  P.lines = mergeLines(P.lines); posDirty(); renderPos();
 }
 function posStep(i, d) {
   const l = P.lines[i]; if (!l) return;
@@ -4213,8 +4428,12 @@ function renderPos() {
       else if (c && c.stockLeft != null) { const left = c.stockLeft - q; tag = '<em class="' + (left <= 0 ? 'zero' : left <= 3 ? 'low' : '') + '">残り' + Math.max(0, left) + '</em>'; }
       else if (c && c.state === 'today') tag = '<em class="zero">今日売切中</em>';
       return '<button type="button" class="wm' + (q ? ' in' : '') + '" data-padd="' + esc(m.id) + '"><b>' + dotHtml(colorOf(m)) + esc(m.name) + '</b><span class="num">' + yen(m.price) + '</span>' + tag + (q ? '<i class="num">' + q + '</i>' : '') + '</button>';
-    }).join('');
+    }).join('') + '<button type="button" class="wm free" data-pfree="1"><b>' + FREE_SVG + 'フリーキー</b><span>金額を入力</span></button>';
   $('#posLines').innerHTML = !P.lines.length ? '<li class="wk-msg">左の商品を押すと、ここに入ります</li>' : P.lines.map((l, i) => {
+    if (isFree(l)) return '<li class="wl free"><div class="wl-top"><b>' + FREE_SVG + esc(l.name || FREE_NAME) + '</b><span class="num">' + yen(posUnit(l) * l.qty) + '</span></div>' +
+      '<div class="wl-bot"><div class="wl-opts"><button type="button" class="wo fk" data-pfk="' + i + '">金額・内容を変える <small>' + yen(posUnit(l)) + '</small></button></div><div class="wl-step">' +
+      '<button type="button" data-pstep="' + i + '" data-d="-1" aria-label="1つ減らす">' + MINUS_SVG + '</button><b class="num">' + l.qty + '</b>' +
+      '<button type="button" data-pstep="' + i + '" data-d="1" aria-label="1つ増やす">' + PLUS_SVG + '</button></div></div></li>';
     const m = wkItem(l.id) || { name: '（メニューから消えた商品）', options: [] };
     const opts = (m.options || []).map(o => {
       const on = l.opts.indexOf(o.name) >= 0, oc = wkCtlOpt(o.name);
@@ -4341,7 +4560,7 @@ async function posCommit() {
   let d = null, err = '';
   try {
     if (C.o) d = await apiPost({ action: 'paytype', key: S.key, order: C.o.id, paid: true, payType: C.pay, tendered: cash ? amt : null, expect: tot });
-    else d = await apiPost({ action: 'walkin', key: S.key, rid: P.rid, items: P.lines.map(l => ({ id: l.id, options: l.opts.slice(), qty: l.qty })), time: $('#posWhen').value || 'now',
+    else d = await apiPost({ action: 'walkin', key: S.key, rid: P.rid, items: P.lines.map(lineReq), time: $('#posWhen').value || 'now',
       paid: true, payType: C.pay, tendered: cash ? amt : null, expect: tot, coupon: P.coupon,
       customer: { name: $('#posName').value.trim(), phone: posPhone(), chopsticks: P.chop, note: $('#posNote').value.trim() } });
     if (d && (d.code === 'badkey' || d.code === 'nokey')) { P.busy = false; $('#posCo').hidden = true; P.co = null; showStart(d.error); return; }
@@ -4363,7 +4582,7 @@ async function posCommit() {
   if (C.o) o = Object.assign({}, C.o, { payState: PS.STORE_PAID, storePay: C.pay, tendered: cash ? amt : null, change: cash ? amt - tot : null, paidAt: now });
   else {
     const so = d.order || {};
-    const lines = Array.isArray(so.lines) && so.lines.length ? so.lines : P.lines.map(l => ({ id: l.id, name: (wkItem(l.id) || {}).name || l.id, options: l.opts.slice(), qty: l.qty, unit: posUnit(l) }));
+    const lines = Array.isArray(so.lines) && so.lines.length ? so.lines : P.lines.map(l => ({ id: l.id, name: isFree(l) ? l.name || FREE_NAME : (wkItem(l.id) || {}).name || l.id, options: l.opts.slice(), qty: l.qty, unit: posUnit(l) }));
     o = Object.assign({ date: S.today, created: now, source: 'store', payMethod: '店頭払い', name: $('#posName').value.trim(), phone: posPhone(), chopsticks: P.chop, note: $('#posNote').value.trim(),
       coupon: P.coupon, discount: cpDisc(posCp(), posSub()), total: tot, qty: posN() }, so,
       { lines: lines, storePay: C.pay, payState: PS.STORE_PAID, tendered: cash ? amt : null, change: cash ? amt - tot : null, paidAt: so.created || now });
@@ -4578,20 +4797,32 @@ function reportModel(ds, orders, reg) {
   add('■ 受付', { em: true });
   by('Web予約', sold.filter(o => o.source !== 'store'));
   by('店頭', sold.filter(o => o.source === 'store'));
+  // デリバリー（アプリでお会計済み）：売上・レジ締めには入れない
+  const dlv = orders.filter(o => o.status !== ST.CANCEL && isDlv(o));
+  if (dlv.length) {
+    let dq = 0; dlv.forEach(o => (o.lines || []).forEach(l => { dq += Number(l.qty) || 0; }));
+    row('■ デリバリー（' + dlv.length + '件・' + dq + '点）', yen(sum(dlv)), { em: true });
+    Object.keys(DLV).forEach(k => by(DLV[k], dlv.filter(o => o.source === k)));
+    const fee = dlv.reduce((t, o) => t + (Number(o.dlvFee) || 0), 0);
+    if (dlv.some(o => o.dlvFee != null)) { row('　手数料', '−' + yen(fee)); row('　入金見込み', yen(sum(dlv) - fee), { em: true }); }
+    add('　※売上・レジ締めには入れていません');
+  }
   hr();
   // 商品別（お会計が済んだ注文）
   add('■ 商品別', { em: true });
   const menu = (W.menu || []).map(m => m.name), items = {};
   sold.forEach(o => (o.lines || []).forEach(l => {
-    const m = items[l.name] || (items[l.name] = { n: 0, opts: {} });
+    const k = isFree(l) ? FREE_NAME : l.name; // フリーキーは内容がちがっても1行にまとめて、金額も出す
+    const m = items[k] || (items[k] = { n: 0, opts: {}, amt: 0, free: isFree(l) });
     m.n += Number(l.qty) || 0;
+    if (isFree(l)) m.amt += (Number(l.unit) || 0) * (Number(l.qty) || 0);
     (l.options || []).forEach(x => { m.opts[x] = (m.opts[x] || 0) + (Number(l.qty) || 0); });
   }));
   const pos = n => { const i = menu.indexOf(n); return i < 0 ? 999 : i; };
   const names = Object.keys(items).sort((x, y) => pos(x) - pos(y) || items[y].n - items[x].n);
   const optAll = {};
   names.forEach(n => {
-    row('　' + n, String(items[n].n));
+    row('　' + n, items[n].free ? items[n].n + '（' + yen(items[n].amt) + '）' : String(items[n].n));
     const ks = Object.keys(items[n].opts);
     if (ks.length) add('　　うち ' + ks.map(k => k.replace(/に変更$/, '') + ' ' + items[n].opts[k]).join('・'));
     ks.forEach(k => { optAll[k] = (optAll[k] || 0) + items[n].opts[k]; });
@@ -4611,8 +4842,9 @@ function reportModel(ds, orders, reg) {
   row('■ キャンセル（' + cx.length + '件）', yen(sum(cx)), { em: true });
   // 受け取りに来ていない：Webの注文と、あとでお会計の店頭注文で、受け渡し済みでないもの。お会計済みの店頭注文（その場で渡した分）は件数だけ
   const open = orders.filter(o => isValid(o) && o.status !== ST.DONE);
-  const left = open.filter(o => o.source !== 'store' || !storePaid(o)).sort((x, y) => String(x.time || '').localeCompare(String(y.time || '')));
-  const unmarked = open.length - left.length;
+  const left = open.filter(o => !isDlv(o) && (o.source !== 'store' || !storePaid(o))).sort((x, y) => String(x.time || '').localeCompare(String(y.time || '')));
+  const dlvOpen = open.filter(isDlv).length;
+  const unmarked = open.length - left.length - dlvOpen;
   row('■ 受け取りに来ていない（' + left.length + '件）', yen(sum(left)), { em: true });
   left.slice(0, 12).forEach(o => {
     add('　' + orderNoLabel(o) + '　' + (o.time || '') + (o.name ? '　' + o.name + ' 様' : ''));
@@ -4620,6 +4852,7 @@ function reportModel(ds, orders, reg) {
   });
   if (left.length > 12) add('　ほか ' + (left.length - 12) + '件');
   if (unmarked) { add('　※お会計済みの店頭注文で、'); add('　　受け渡し済みにしていないもの ' + unmarked + '件'); }
+  if (dlvOpen) { add('　※デリバリーで、'); add('　　受け渡し済みにしていないもの ' + dlvOpen + '件'); }
   hr();
   // レジ締め
   const r = reg && reg.record;
@@ -4676,9 +4909,10 @@ function regFill(f) {
 }
 // 店頭払いの売上（受け渡し済み）と、うちカード・QR。サーバーの regCash_ と同じ考え方
 function regCashFrom(list) {
-  const c = { store: 0, storeCount: 0, card: 0, cardCount: 0, qr: 0, qrCount: 0, emoney: 0, emoneyCount: 0, pending: 0, pendingCount: 0, online: 0, onlineCount: 0 };
+  const c = { store: 0, storeCount: 0, card: 0, cardCount: 0, qr: 0, qrCount: 0, emoney: 0, emoneyCount: 0, pending: 0, pendingCount: 0, online: 0, onlineCount: 0, delivery: 0, deliveryCount: 0 };
   list.forEach(o => {
     if (o.status === ST.CANCEL) return;
+    if (isDlv(o)) { c.delivery += o.total; c.deliveryCount++; return; }
     if (o.payMethod === '店頭払い') {
       if (!storePaid(o)) { c.pending += o.total; c.pendingCount++; return; }
       c.store += o.total; c.storeCount++;
@@ -4717,7 +4951,7 @@ function regCalc() {
   const w = $('#regWarn');
   w.hidden = !(c && c.pendingCount);
   if (c && c.pendingCount) w.textContent = 'まだお会計していない店頭払いの注文が ' + c.pendingCount + '件（' + yen(c.pending) + '）あり、売上に入っていません。お会計が済んでいるなら、注文タブでその注文の「支払い済みにする」を押してください。';
-  $('#regOnline').textContent = c && c.onlineCount ? 'オンライン決済 ' + yen(c.online) + '（' + c.onlineCount + '件）は、レジには入りません。' : '';
+  $('#regOnline').textContent = [c && c.onlineCount ? 'オンライン決済 ' + yen(c.online) + '（' + c.onlineCount + '件）' : '', c && c.deliveryCount ? 'デリバリー ' + yen(c.delivery) + '（' + c.deliveryCount + '件）' : ''].filter(Boolean).join('・') + (c && (c.onlineCount || c.deliveryCount) ? 'は、レジには入りません。' : '');
   renderRegState();
 }
 function renderRegState() {
@@ -5160,6 +5394,13 @@ const Demo = (function () {
         if (b.rid && demoRid[b.rid]) return wait(demoRid[b.rid]);
         const menu = menuData().items, t = jstNow(), c = b.customer || {}, ls = [];
         for (const it of b.items || []) {
+          if (it.id === 'FREE') { // フリーキー
+            if (b.delivery) return Promise.resolve({ ok: false, error: 'デリバリーの注文には、フリーキーは使えません' });
+            const u = Math.floor(Number(it.unit));
+            if (!(u >= 1 && u <= 100000)) return Promise.resolve({ ok: false, error: 'フリーキーの金額は 1〜100,000円で入れてください' });
+            ls.push({ id: 'FREE', name: String(it.name || '').trim().slice(0, 20) || 'フリーキー', options: [], qty: it.qty || 1, unit: u });
+            continue;
+          }
           const m = menu.find(x => x.id === it.id);
           if (!m) return Promise.resolve({ ok: false, error: 'メニューにない商品が含まれています' });
           ls.push({ id: m.id, name: m.name, options: it.options || [], qty: it.qty, unit: m.price + (it.options || []).reduce((s2, n) => { const op = m.options.find(x => x.name === n); return s2 + (op ? op.price : 0); }, 0) });
@@ -5175,18 +5416,21 @@ const Demo = (function () {
           discount = sub < (cp.minTotal || 0) ? 0 : cp.type === 'percent' ? Math.floor(sub * cp.value / 100) : Math.min(cp.value, sub); code = cp.code;
           if (!discount) return Promise.resolve({ ok: false, error: 'このクーポンは、この注文では使えません' });
         }
+        const dlvA = b.delivery && DLV[b.delivery.app] ? b.delivery.app : '', dlvN = dlvA ? String(b.delivery.no || '').toUpperCase().replace(/[^0-9A-Z-]/g, '').slice(0, 20) : '';
+        if (b.delivery && !dlvN) return Promise.resolve({ ok: false, error: 'デリバリーの注文番号を入れてください' });
         const total0 = sub - discount, paid0 = b.paid === true || b.handed;
         if (b.expect != null && Number(b.expect) !== total0) return Promise.resolve({ ok: false, code: 'total', total: total0, error: '合計が ' + yen(total0) + ' に変わりました。金額を確かめて、もう一度お会計してください' });
         const tend = paid0 && (b.payType || '現金') === '現金' && b.tendered != null && b.tendered !== '' ? Math.floor(Number(b.tendered)) : null;
         if (tend != null && !(tend >= total0)) return Promise.resolve({ ok: false, error: 'お預かりが足りません（合計 ' + yen(total0) + '・お預かり ' + yen(tend) + '）' });
         seq++;
-        const text = ls.map(l => l.name + (l.options.length ? '（' + l.options.join('・') + '）' : '') + ' ×' + l.qty);
+        const text = ls.map(l => l.name + (l.id === 'FREE' ? '（' + yen(l.unit) + '）' : l.options.length ? '（' + l.options.join('・') + '）' : '') + ' ×' + l.qty);
         const o = { id: t.date.slice(5).replace('-', '') + '-' + String(seq).padStart(3, '0'), created: Date.now(), date: t.date, time: b.time && b.time !== 'now' ? b.time : t.hm,
-          name: String(c.name || '').trim(), phone: c.phone || '', itemsText: text.join(' / '), qty: ls.reduce((s2, l) => s2 + l.qty, 0), total: sub - discount,
+          name: String(c.name || '').trim(), phone: c.phone || '', itemsText: text.join(' / '), qty: ls.reduce((s2, l) => s2 + (l.id === 'FREE' ? 0 : l.qty), 0), total: sub - discount,
           payMethod: '店頭払い', payState: b.paid === true || b.handed ? PS.STORE_PAID : PS.UNPAID, status: b.handed ? ST.DONE : ST.NEW, chopsticks: c.chopsticks || '必要', note: c.note || '', source: 'store', coupon: code, discount: discount, lines: ls, storePay: b.payType || '現金', tendered: tend, change: tend == null ? null : tend - total0 };
+        if (dlvA) { const dt = ls.reduce((t, l) => t + Math.round(l.unit * 1.35) * l.qty, 0); Object.assign(o, { payMethod: 'デリバリー', payState: PS.DELIVERY, source: dlvA, dlvNo: dlvN, storePay: '', tendered: null, change: null, total: dt, dlvFee: Math.round(dt * 0.385) }); }
         orders.push(o);
         const res = { ok: true, order: { id: o.id, no: seq, date: o.date, time: o.time, name: o.name, phone: o.phone, qty: o.qty, subtotal: sub, discount: discount, total: o.total, itemsText: text.join('\n'), status: o.status, storePay: o.storePay, payState: o.payState,
-          created: o.created, coupon: code, tendered: o.tendered, change: o.change, lines: ls.map(l => ({ id: l.id, name: l.name, options: l.options, unit: l.unit, qty: l.qty })) } };
+          source: o.source, payMethod: o.payMethod, dlvNo: o.dlvNo || '', created: o.created, coupon: code, tendered: o.tendered, change: o.change, lines: ls.map(l => ({ id: l.id, name: l.name, options: l.options, unit: l.unit, qty: l.qty })) } };
         if (b.rid) demoRid[b.rid] = res;
         return wait(res);
       }
@@ -5195,17 +5439,17 @@ const Demo = (function () {
       if (b.action === 'edit') { // デモ：注文の修正（見本なので、受付枠・残りの確認はしない）
         if (o.status === ST.CANCEL) return Promise.resolve({ ok: false, error: 'キャンセルした注文は修正できません' });
         if ((o.rev || 0) !== (b.rev || 0)) return Promise.resolve({ ok: false, code: 'stale', error: 'ほかの端末でこの注文が修正されました。画面を読み込み直してから、もう一度修正してください' });
-        const c = b.customer || {}, ch = [], menu = menuData().items, k = l => l.id + '|' + (l.options || []).join('・');
+        const c = b.customer || {}, ch = [], menu = menuData().items, k = l => l.id === 'FREE' ? 'FREE|' + (l.name || 'フリーキー') + '|' + l.unit : l.id + '|' + (l.options || []).join('・');
         if ((c.name || '') !== (o.name || '')) ch.push('お名前 ' + (o.name || 'なし') + ' → ' + (c.name || 'なし'));
         if (b.date !== o.date || b.time !== o.time) ch.push('受け取り ' + md(o.date) + ' ' + o.time + ' → ' + md(b.date) + ' ' + b.time);
         if (Array.isArray(b.items)) {
           const old = {}; (o.lines || []).forEach(l => { old[k(l)] = l; });
-          const ls = b.items.map(it => { const ol = old[k(it)], m = menu.find(x => x.id === it.id) || {}; return { id: it.id, name: ol ? ol.name : m.name, options: it.options || [], qty: it.qty, unit: ol ? ol.unit : (m.price || 0) + (it.options || []).reduce((t, n) => { const op = (m.options || []).find(x => x.name === n); return t + (op ? op.price : 0); }, 0) }; });
+          const ls = b.items.map(it => { if (it.id === 'FREE') { const ol = old[k(it)]; return { id: 'FREE', name: ol ? ol.name : it.name || 'フリーキー', options: [], qty: it.qty, unit: ol ? ol.unit : Math.floor(Number(it.unit)) || 0 }; } const ol = old[k(it)], m = menu.find(x => x.id === it.id) || {}; return { id: it.id, name: ol ? ol.name : m.name, options: it.options || [], qty: it.qty, unit: ol ? ol.unit : (m.price || 0) + (it.options || []).reduce((t, n) => { const op = (m.options || []).find(x => x.name === n); return t + (op ? op.price : 0); }, 0) }; });
           const sig = a => a.map(l => k(l) + '×' + l.qty).sort().join(',');
           if (sig(ls) !== sig(o.lines || [])) {
             ch.push('お弁当を変更');
-            o.lines = ls; o.qty = ls.reduce((t, l) => t + l.qty, 0); o.total = ls.reduce((t, l) => t + l.unit * l.qty, 0) - (o.discount || 0);
-            o.itemsText = ls.map(l => l.name + (l.options.length ? '（' + l.options.join('・') + '）' : '') + ' ×' + l.qty).join(' / '); o.made = false; o.madeLines = [];
+            o.lines = ls; o.qty = ls.reduce((t, l) => t + (l.id === 'FREE' ? 0 : l.qty), 0); o.total = ls.reduce((t, l) => t + l.unit * l.qty, 0) - (o.discount || 0);
+            o.itemsText = ls.map(l => l.name + (l.id === 'FREE' ? '（' + yen(l.unit) + '）' : l.options.length ? '（' + l.options.join('・') + '）' : '') + ' ×' + l.qty).join(' / '); o.made = false; o.madeLines = [];
           }
         }
         if ((c.note || '') !== (o.note || '')) ch.push('備考を変更');
@@ -5310,7 +5554,8 @@ function bind() {
     }
   });
   $('#alOk').onclick = ack;
-  $('#walkBtn').onclick = openWalk;
+  $('#walkBtn').onclick = () => openWalk();
+  $('#dlvBtn').onclick = openDlv;
   regBuild();
   $('#regDen').addEventListener('click', e => {
     const b = e.target.closest('[data-dstep]'); if (!b) return;
@@ -5330,9 +5575,10 @@ function bind() {
   $('#regClear').onclick = regClear;
   $('#regHist').addEventListener('click', e => { const tr = e.target.closest('[data-rdate]'); if (tr && tr.dataset.rdate !== R.date) goDate(tr.dataset.rdate); });
   $('#meColor').addEventListener('click', e => { const b = e.target.closest('[data-col]'); if (!b || !ME) return; ME.color = b.dataset.col; renderSwatches(); });
-  $('#wkMenu').addEventListener('click', e => { const b = e.target.closest('[data-wadd]'); if (b) wkAdd(b.dataset.wadd); });
+  $('#wkMenu').addEventListener('click', e => { if (e.target.closest('[data-wfree]')) { openFree('walk', -1); return; } const b = e.target.closest('[data-wadd]'); if (b) wkAdd(b.dataset.wadd); });
   $('#wkLines').addEventListener('click', e => {
     const s = e.target.closest('[data-wstep]'); if (s) { wkStep(Number(s.dataset.wstep), Number(s.dataset.d)); return; }
+    const fk = e.target.closest('[data-wfk]'); if (fk) { openFree('walk', Number(fk.dataset.wfk)); return; }
     const o = e.target.closest('[data-wopt]'); if (o) wkToggle(Number(o.dataset.wopt), o.dataset.name);
   });
   $('#wkWhen').addEventListener('click', e => {
@@ -5344,6 +5590,10 @@ function bind() {
   });
   $('#wkChop').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { W.chop = b.dataset.c; walkDirty(); renderWalk(); } });
   $('#wkPay').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { W.pay = b.dataset.p; walkDirty(); renderWalk(); } });
+  $('#wkDlvApps').addEventListener('click', e => { const b = e.target.closest('[data-dlv]'); if (b) setDlv(b.dataset.dlv); });
+  $('#wkDlvNo').addEventListener('input', () => { walkDirty(); renderWalk(); });
+  $('#wkDlvNo').addEventListener('keydown', e => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); $('#wkDlvNo').blur(); if (!W.edit && !$('#wkDlvSave').disabled) walkSave(true); });
+  $('#wkDlvSave').onclick = () => walkSave(true);
   $('#wkHanded').addEventListener('change', () => { walkDirty(); renderWalk(); });
   ['#wkName', '#wkPhone', '#wkCoupon', '#wkNote'].forEach(x => $(x).addEventListener('input', walkDirty));
   ['#wkDate', '#wkEdTime'].forEach(x => $(x).addEventListener('change', walkDirty));
@@ -5378,9 +5628,18 @@ function bind() {
     prnEnqueue({ id: 'drawer' }, { xml: '<epos-print xmlns="' + EPOS_NS + '">' + DRAWER_XML + '</epos-print>', label: 'ドロア', cb: r => toast(r.ok ? 'ドロアに「開けて」の合図を送りました。開いたか確かめてください' : 'ドロアに合図を送れませんでした：' + r.error, null, !r.ok) });
   });
   // レジ
-  $('#posItems').addEventListener('click', e => { const b = e.target.closest('[data-padd]'); if (b) posAdd(b.dataset.padd); });
+  $('#fkAmt').addEventListener('input', fkSync);
+  $('#fkAmt').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fkSave(); } });
+  $('#fkName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fkSave(); } });
+  $('#fkQuick').addEventListener('click', e => { const b = e.target.closest('[data-fkq]'); if (!b) return; const q = Number(b.dataset.fkq); $('#fkAmt').value = q ? String(Math.min(FREE_MAX, fkVal() + q)) : ''; fkSync(); });
+  $('#fkOk').addEventListener('click', fkSave);
+  $('#fkCancel').addEventListener('click', closeFree);
+  $('#fkDel').addEventListener('click', fkDelete);
+  $('#freeKey').addEventListener('click', e => { if (e.target === e.currentTarget) closeFree(); });
+  $('#posItems').addEventListener('click', e => { if (e.target.closest('[data-pfree]')) { openFree('pos', -1); return; } const b = e.target.closest('[data-padd]'); if (b) posAdd(b.dataset.padd); });
   $('#posLines').addEventListener('click', e => {
     const o = e.target.closest('[data-popt]'); if (o) { posToggle(Number(o.dataset.popt), o.dataset.name); return; }
+    const fk = e.target.closest('[data-pfk]'); if (fk) { openFree('pos', Number(fk.dataset.pfk)); return; }
     const st = e.target.closest('[data-pstep]'); if (st) posStep(Number(st.dataset.pstep), Number(st.dataset.d));
   });
   $('#posCps').addEventListener('click', e => {
@@ -5464,7 +5723,7 @@ function bind() {
   $('#wkUnpaid').onclick = () => walkSave(false);
   $('#wkCancel').onclick = closeWalkAsk;
   $('#wdClose').onclick = closeWalk;
-  $('#wdNext').onclick = openWalk;
+  $('#wdNext').onclick = () => openWalk(W.mode); // 続けて入力：同じ画面（店頭注文／デリバリー）
   $('#walk').addEventListener('click', e => { if (e.target.id === 'walk' && !W.busy && (!$('#wkDone').hidden || !W.lines.length)) closeWalk(); });
   $('#acceptBtn').onclick = openCtrl;
   $('#ctrlClose').onclick = () => { $('#ctrl').hidden = true; };
@@ -5511,5 +5770,21 @@ function main() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', main); else main();
 })();
 </script>
+<div class="modal sheet" id="freeKey" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="fkTitle">
+    <h3 id="fkTitle">フリーキー</h3>
+    <p class="sk-sub">特別に対応したときなどに、金額を手で入れて足します。お弁当の数・製造数・在庫には数えません。</p>
+    <label class="fk-amt"><input id="fkAmt" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="0" aria-label="金額（円）"><span>円</span></label>
+    <div class="sk-quick" id="fkQuick">
+      <button type="button" data-fkq="100">＋100</button><button type="button" data-fkq="500">＋500</button><button type="button" data-fkq="1000">＋1,000</button><button type="button" data-fkq="0">0に戻す</button>
+    </div>
+    <label class="fk-name">内容（なくてもOK・伝票とレシートに出ます）<input id="fkName" type="text" maxlength="20" autocomplete="off" placeholder="フリーキー"></label>
+    <div class="modal-acts">
+      <button class="btn ghost" id="fkCancel" type="button">やめる</button>
+      <button class="btn primary" id="fkOk" type="button">追加する</button>
+    </div>
+    <button class="sk-clear" id="fkDel" type="button" hidden>この行を消す</button>
+  </div>
+</div>
 </body>
 </html>
