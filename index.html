@@ -283,6 +283,10 @@ img{display:block;max-width:100%}
 .cmp.best .rec{display:inline-block;font-size:10.5px;font-weight:700;background:#D6B67A;color:var(--ink);border-radius:4px;padding:0 6px;margin-bottom:6px}
 .delivery-actions{display:grid;gap:10px;margin-top:16px}
 .delivery-actions .btn{height:50px;font-size:15px}
+.dlv-apps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlv-apps .btn{padding:0 10px;white-space:nowrap;color:#fff}
+.dlv-apps #uberBtn{background:#0B8F45;border-color:#0B8F45;color:#fff} /* Uber Eats＝緑 */
+.dlv-apps #rocketBtn{background:var(--orange);border-color:var(--orange);color:#fff} /* ロケットナウ＝オレンジ */
 .delivery-actions .btn svg{width:16px;height:16px}
 .delivery-actions .btn.rocket{background:#fff;color:#C8411F;border:1px solid #E8A089}
 
@@ -1050,7 +1054,8 @@ function itemTag(m, long) {
 
 /* ---------- カート ---------- */
 const menuById = id => S.menu.find(m => m.id === id);
-const imgOf = m => (m && (m.image || IMG[m.id])) || '';
+// 画像URL列が https:// のときだけ使う（値段などが入っていても、元の写真を出す）
+const imgOf = m => (m && (/^(https?:\/\/|data:image\/)/.test(String(m.image || '').trim()) ? String(m.image).trim() : IMG[m.id])) || '';
 function unitPrice(l) { const m = menuById(l.id); if (!m) return 0; return m.price + m.options.filter(o => l.options.indexOf(o.name) >= 0).reduce((s, o) => s + o.price, 0); }
 function cartQty() { return S.cart.reduce((s, l) => s + l.qty, 0); }
 function cartTotal() { return S.cart.reduce((s, l) => s + unitPrice(l) * l.qty, 0); }
