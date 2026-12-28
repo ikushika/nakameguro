@@ -410,6 +410,10 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 /* デリバリー（Uber Eats・ロケットナウ）：支払い済み・未払いの下に。押すと注文番号の入力欄が出る */
 :root{--dlv-uber:var(--green);--dlv-rocket:var(--orange)} /* Uber Eats＝緑・ロケットナウ＝オレンジ */
 .walk-btn.dlv-btn{background:var(--green);box-shadow:0 4px 12px rgba(31,138,76,.28)}
+/* 中目黒：デリバリーのボタンを大きく */
+.walk-btns{align-items:center}
+.walk-btn.dlv-btn{height:58px;padding:0 28px 0 22px;font-size:19px;gap:8px}
+.walk-btn.dlv-btn svg.i{width:28px;height:28px}
 #wkDlvNo{display:block;width:100%;height:64px;border:2px solid var(--ink);border-radius:12px;padding:0 16px;font-size:32px;font-weight:800;letter-spacing:.08em;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;background:#fff;color:var(--ink);outline:0}
 #wkDlvNo:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-weak)}
 #wkDlvNo::placeholder{color:#C9C2B8;letter-spacing:.04em}
@@ -1192,14 +1196,6 @@ table.st.mini-t{min-width:480px}
           この日の製造数<small>キャンセル除く</small>
         </h2>
         <ul class="prod" id="prod"></ul>
-      </div>
-      <div class="panel" id="prepPanel" hidden>
-        <h2>
-          <svg class="i" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5L4.5 18.5A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.8-3L14 8V3"/><path d="M7.5 14h9"/></svg>
-          <span id="prepTitle">仕込みの目安</span><small>予約＋見込み</small>
-        </h2>
-        <ul class="prep" id="prepList"></ul>
-        <p class="prep-note" id="prepNote"></p>
       </div>
       <div class="panel">
         <h2>
@@ -2720,6 +2716,7 @@ function renderSide() {
  */
 const PREP = { date: '', at: 0, data: null, err: '', busy: false };
 async function loadPrep(force) {
+  if (!$('#prepPanel')) return; // 中目黒：仕込みの目安は出さない
   const ds = S.viewDate;
   if (!S.key || !ds || !S.today || ds < S.today) { renderPrep(); return; }
   if (PREP.busy || (!force && PREP.date === ds && Date.now() - PREP.at < 5 * 60000)) return;
